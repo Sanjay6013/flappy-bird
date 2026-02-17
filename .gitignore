@@ -71,6 +71,7 @@ Gemfile.lock
 .env.production
 .env.local
 
-# Firebase service accounts
-google-services.json
-GoogleService-Info.plist
+# Firebase service accounts (generated copies only — source files are committed)
+android/app/google-services.json
+ios/*/GoogleService-Info.plist
+credentials.json
