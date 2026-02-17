@@ -7,6 +7,7 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
+      "credentialsSource": "local",
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleDebug"
@@ -26,7 +27,7 @@
     },
     "production": {
       "android": {
-        "buildType": "aab"
+        "buildType": "app-bundle"
       },
       "ios": {
         "autoIncrement": true

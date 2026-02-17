@@ -49,7 +49,7 @@ export default ({config}: ConfigContext): ExpoConfig => ({
   extra: {
     firebaseProjectId: 'sky-pulse-33285',
     eas: {
-      projectId: 'REPLACE_WITH_EAS_PROJECT_ID',
+      projectId: 'bb51da37-aeb2-41f3-9fb6-c9f4b3cf9e3b',
     },
   },
 });
