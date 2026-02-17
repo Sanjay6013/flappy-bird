@@ -1,0 +1,106 @@
+default_platform(:android)
+
+# ─── ANDROID ────────────────────────────────────────────────────────────────
+
+platform :android do
+  desc "Run Android tests"
+  lane :test do
+    gradle(
+      task: "test",
+      project_dir: "android/"
+    )
+  end
+
+  desc "Build and deploy to Google Play"
+  lane :deploy do |options|
+    track = options[:track] || "internal"
+
+    # Bump version code
+    increment_version_code(
+      gradle_file_path: "android/app/build.gradle"
+    )
+
+    # Build release AAB
+    gradle(
+      task: "bundle",
+      build_type: "Release",
+      project_dir: "android/",
+      properties: {
+        "android.injected.signing.store.file" => "app/release.keystore",
+        "android.injected.signing.store.password" => ENV["KEYSTORE_PASSWORD"],
+        "android.injected.signing.key.alias" => ENV["KEY_ALIAS"],
+        "android.injected.signing.key.password" => ENV["KEY_PASSWORD"],
+      }
+    )
+
+    # Upload to Play Store
+    upload_to_play_store(
+      track: track,
+      aab: "android/app/build/outputs/bundle/release/app-release.aab",
+      json_key: "fastlane/supply-key.json",
+      package_name: "com.skypulse",
+      release_status: track == "production" ? "completed" : "draft"
+    )
+
+    # Distribute to Firebase App Distribution (for internal testers)
+    if track == "internal"
+      firebase_app_distribution(
+        app: ENV["FIREBASE_APP_ID"],
+        groups: "internal-testers",
+        apk_path: "android/app/build/outputs/apk/release/app-release.apk"
+      )
+    end
+  end
+end
+
+# ─── iOS ─────────────────────────────────────────────────────────────────────
+
+platform :ios do
+  desc "Run iOS tests"
+  lane :test do
+    scan(
+      workspace: "ios/SkyPulse.xcworkspace",
+      scheme: "SkyPulse",
+      clean: true
+    )
+  end
+
+  desc "Build and upload to TestFlight"
+  lane :testflight do
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_filepath: ENV["APP_STORE_CONNECT_API_KEY_PATH"] || "fastlane/asc-api-key.json"
+    )
+
+    increment_build_number(xcodeproj: "ios/SkyPulse.xcodeproj")
+
+    build_app(
+      workspace: "ios/SkyPulse.xcworkspace",
+      scheme: "SkyPulse",
+      export_method: "app-store",
+      configuration: "Release"
+    )
+
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Submit to App Store"
+  lane :appstore do
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_filepath: ENV["APP_STORE_CONNECT_API_KEY_PATH"] || "fastlane/asc-api-key.json"
+    )
+
+    deliver(
+      api_key: api_key,
+      submit_for_review: true,
+      automatic_release: false,
+      force: true
+    )
+  end
+end

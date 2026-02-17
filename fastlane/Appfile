@@ -1,0 +1,9 @@
+app_identifier("com.skypulse")
+apple_id(ENV["APPLE_ID"])
+itc_team_id(ENV["ITC_TEAM_ID"])
+team_id(ENV["APPLE_TEAM_ID"])
+
+for_platform :android do
+  package_name("com.skypulse")
+  json_key_file("fastlane/supply-key.json")
+end

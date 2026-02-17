@@ -1,0 +1,102 @@
+/**
+ * Sky Pulse — Obstacle Component
+ *
+ * Renders a pipe pair (top + bottom) with type-specific visuals.
+ */
+
+import React from 'react';
+import {View, StyleSheet, Text} from 'react-native';
+import type {ObstacleRenderData} from '@/game/engine/RenderSystem';
+
+interface ObstacleProps {
+  data: ObstacleRenderData;
+}
+
+export const Obstacle: React.FC<ObstacleProps> = ({data}) => {
+  const isLaser = data.type === 'laser_beam';
+  const isRotating = data.type === 'rotating_blade';
+
+  return (
+    <>
+      {/* Top pipe */}
+      <View
+        style={[
+          styles.pipe,
+          {
+            position: 'absolute',
+            left: data.topX - data.topWidth / 2,
+            top: 0,
+            width: data.topWidth,
+            height: data.topY + data.topHeight / 2,
+            backgroundColor: isLaser ? '#FF6B6B30' : '#2ECC71',
+          },
+        ]}>
+        {/* Pipe cap */}
+        <View style={[styles.cap, {backgroundColor: isLaser ? '#FF6B6B' : '#27AE60'}]} />
+      </View>
+
+      {/* Bottom pipe */}
+      <View
+        style={[
+          styles.pipe,
+          {
+            position: 'absolute',
+            left: data.bottomX - data.bottomWidth / 2,
+            top: data.bottomY - data.bottomHeight / 2,
+            width: data.bottomWidth,
+            height: data.bottomHeight + 200,
+            backgroundColor: isLaser ? '#FF6B6B30' : '#2ECC71',
+          },
+        ]}>
+        <View style={[styles.capBottom, {backgroundColor: isLaser ? '#FF6B6B' : '#27AE60'}]} />
+      </View>
+
+      {/* Laser beam in gap */}
+      {isLaser && data.laserActive && (
+        <View
+          style={[
+            styles.laser,
+            {
+              position: 'absolute',
+              left: data.topX - data.topWidth / 2,
+              top: data.topY + data.topHeight / 2,
+              width: data.topWidth,
+              height: data.bottomY - data.topHeight / 2 - (data.topY + data.topHeight / 2),
+            },
+          ]}>
+          <Text style={styles.laserBeam}>⚡</Text>
+        </View>
+      )}
+    </>
+  );
+};
+
+const styles = StyleSheet.create({
+  pipe: {
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  cap: {
+    position: 'absolute',
+    bottom: 0,
+    left: -6,
+    right: -6,
+    height: 20,
+    borderRadius: 4,
+  },
+  capBottom: {
+    position: 'absolute',
+    top: 0,
+    left: -6,
+    right: -6,
+    height: 20,
+    borderRadius: 4,
+  },
+  laser: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  laserBeam: {
+    fontSize: 24,
+  },
+});

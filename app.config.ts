@@ -1,0 +1,55 @@
+import {ExpoConfig, ConfigContext} from 'expo/config';
+
+export default ({config}: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'Sky Pulse',
+  slug: 'sky-pulse',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './src/assets/images/icon.png',
+  userInterfaceStyle: 'dark',
+  splash: {
+    backgroundColor: '#1a1a2e',
+  },
+  ios: {
+    bundleIdentifier: 'com.skypulse',
+    supportsTablet: false,
+    googleServicesFile: './ios/SkyPulse/GoogleService-Info.plist',
+    infoPlist: {
+      NSUserNotificationsUsageDescription:
+        'We send daily challenge reminders and milestone notifications.',
+    },
+  },
+  android: {
+    package: 'com.skypulse',
+    googleServicesFile: './google-services.json',
+    adaptiveIcon: {
+      foregroundImage: './src/assets/images/adaptive-icon.png',
+      backgroundColor: '#1a1a2e',
+    },
+    permissions: [
+      'INTERNET',
+      'ACCESS_NETWORK_STATE',
+      'VIBRATE',
+      'POST_NOTIFICATIONS',
+    ],
+  },
+  plugins: [
+    '@react-native-firebase/app',
+    '@react-native-firebase/auth',
+    '@react-native-firebase/crashlytics',
+    [
+      'react-native-google-mobile-ads',
+      {
+        androidAppId: 'ca-app-pub-3940256099942544~3347511713', // test ID — replace with real
+        iosAppId: 'ca-app-pub-3940256099942544~1458002511',     // test ID — replace with real
+      },
+    ],
+  ],
+  extra: {
+    firebaseProjectId: 'sky-pulse-33285',
+    eas: {
+      projectId: 'REPLACE_WITH_EAS_PROJECT_ID',
+    },
+  },
+});
