@@ -1,4 +1,7 @@
 import {ExpoConfig, ConfigContext} from 'expo/config';
+import fs from 'fs';
+
+const iosGoogleServices = './ios/SkyPulse/GoogleService-Info.plist';
 
 export default ({config}: ConfigContext): ExpoConfig => ({
   ...config,
@@ -14,7 +17,7 @@ export default ({config}: ConfigContext): ExpoConfig => ({
   ios: {
     bundleIdentifier: 'com.skypulse',
     supportsTablet: false,
-    googleServicesFile: './ios/SkyPulse/GoogleService-Info.plist',
+    ...(fs.existsSync(iosGoogleServices) ? {googleServicesFile: iosGoogleServices} : {}),
     infoPlist: {
       NSUserNotificationsUsageDescription:
         'We send daily challenge reminders and milestone notifications.',
