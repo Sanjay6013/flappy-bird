@@ -23,16 +23,23 @@ export async function initFirebase(): Promise<void> {
     // Enable Analytics data collection
     await analytics().setAnalyticsCollectionEnabled(true);
 
-    // Sign in anonymously if no user session exists
+    initialized = true;
+  } catch (error) {
+    // Non-fatal — app works without Firebase analytics/crashlytics
+    console.error('[Firebase] Core init failed:', error);
+  }
+
+  // Sign in anonymously — kept separate so an auth failure never blocks the app
+  // (Anonymous sign-in requires the provider to be enabled in Firebase console)
+  try {
     const currentUser = auth().currentUser;
     if (!currentUser) {
       await auth().signInAnonymously();
     }
-
-    initialized = true;
   } catch (error) {
-    console.error('[Firebase] Init failed:', error);
-    throw error;
+    // Expected to fail until Anonymous auth is enabled in Firebase console.
+    // App degrades gracefully: local gameplay works, leaderboard/cloud features disabled.
+    console.warn('[Firebase] Anonymous sign-in failed (enable it in Firebase console):', error);
   }
 }
 

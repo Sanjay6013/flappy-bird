@@ -1,4 +1,9 @@
 {
   "name": "SkyPulse",
-  "displayName": "Sky Pulse"
+  "extra": {
+    "firebaseProjectId": "sky-pulse-33285",
+    "eas": {
+      "projectId": "bb51da37-aeb2-41f3-9fb6-c9f4b3cf9e3b"
+    }
+  }
 }

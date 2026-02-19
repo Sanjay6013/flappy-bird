@@ -43,13 +43,10 @@ export function useGameState() {
     await AnalyticsService.trackGameStart('normal');
   }, [setPhase]);
 
-  const handleScore = useCallback(
-    (newScore: number) => {
-      incrementScore();
-      updateDailyChallengeProgress(1);
-    },
-    [incrementScore, updateDailyChallengeProgress],
-  );
+  const handleScore = useCallback(() => {
+    incrementScore();
+    updateDailyChallengeProgress(1);
+  }, [incrementScore, updateDailyChallengeProgress]);
 
   const handleCoinCollected = useCallback(
     (type: 'gold' | 'gem') => {

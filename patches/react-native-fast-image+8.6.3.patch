@@ -1,0 +1,63 @@
+diff --git a/node_modules/react-native-fast-image/dist/index.cjs.js b/node_modules/react-native-fast-image/dist/index.cjs.js
+index 1234567..abcdefg 100644
+--- a/node_modules/react-native-fast-image/dist/index.cjs.js
++++ b/node_modules/react-native-fast-image/dist/index.cjs.js
+@@ -9,6 +9,11 @@ var _extends__default = /*#__PURE__*/_interopDefaultLegacy(_extends);
+ var React__default = /*#__PURE__*/_interopDefaultLegacy(React);
+
++// RN 0.76+ exports resolveAssetSource as an ES module object; unwrap if needed
++const _resolveAssetSource = typeof reactNative.Image.resolveAssetSource === 'function'
++  ? reactNative.Image.resolveAssetSource.bind(reactNative.Image)
++  : (reactNative.Image.resolveAssetSource?.default ?? (s => s));
++
+ const resizeMode = {
+   contain: 'contain',
+   cover: 'cover',
+@@ -36,7 +41,7 @@ const resolveDefaultSource = defaultSource => {
+   if (reactNative.Platform.OS === 'android') {
+     // Android receives a URI string, and resolves into a Drawable using RN's methods.
+-    const resolved = reactNative.Image.resolveAssetSource(defaultSource);
++    const resolved = _resolveAssetSource(defaultSource);
+
+     if (resolved) {
+       return resolved.uri;
+@@ -71,7 +76,7 @@ function FastImageBase({
+   if (fallback) {
+     const cleanedSource = { ...source };
+     delete cleanedSource.cache;
+-    const resolvedSource = reactNative.Image.resolveAssetSource(cleanedSource);
++    const resolvedSource = _resolveAssetSource(cleanedSource);
+     return /*#__PURE__*/React__default['default'].createElement(reactNative.View, {
+@@ -90,7 +95,7 @@ function FastImageBase({
+   }
+
+-  const resolvedSource = reactNative.Image.resolveAssetSource(source);
++  const resolvedSource = _resolveAssetSource(source);
+   const resolvedDefaultSource = resolveDefaultSource(defaultSource);
+diff --git a/node_modules/react-native-fast-image/dist/index.js b/node_modules/react-native-fast-image/dist/index.js
+index 1234567..abcdefg 100644
+--- a/node_modules/react-native-fast-image/dist/index.js
++++ b/node_modules/react-native-fast-image/dist/index.js
+@@ -3,6 +3,11 @@ import _extends from '@babel/runtime/helpers/extends';
+ import React, { forwardRef, memo } from 'react';
+ import { NativeModules, StyleSheet, requireNativeComponent, Image, View, Platform } from 'react-native';
+
++// RN 0.76+ exports resolveAssetSource as an ES module object; unwrap if needed
++const _resolveAssetSource = typeof Image.resolveAssetSource === 'function'
++  ? Image.resolveAssetSource.bind(Image)
++  : (Image.resolveAssetSource?.default ?? (s => s));
++
+ const resizeMode = {
+@@ -32,7 +37,7 @@ const resolveDefaultSource = defaultSource => {
+   if (Platform.OS === 'android') {
+     // Android receives a URI string, and resolves into a Drawable using RN's methods.
+-    const resolved = Image.resolveAssetSource(defaultSource);
++    const resolved = _resolveAssetSource(defaultSource);
+@@ -67,7 +72,7 @@ function FastImageBase({
+     delete cleanedSource.cache;
+-    const resolvedSource = Image.resolveAssetSource(cleanedSource);
++    const resolvedSource = _resolveAssetSource(cleanedSource);
+@@ -86,7 +91,7 @@ function FastImageBase({
+
+-  const resolvedSource = Image.resolveAssetSource(source);
++  const resolvedSource = _resolveAssetSource(source);
