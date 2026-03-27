@@ -8,20 +8,20 @@
 import {GAME_CONFIG} from '../../src/game/constants/GameConfig';
 
 describe('physics constants', () => {
-  it('GRAVITY matches requirement (0.65)', () => {
-    expect(GAME_CONFIG.GRAVITY).toBe(0.65);
+  it('GRAVITY matches tuned value (0.40)', () => {
+    expect(GAME_CONFIG.GRAVITY).toBe(0.40);
   });
 
   it('FLAP_IMPULSE is negative (upward)', () => {
     expect(GAME_CONFIG.FLAP_IMPULSE).toBeLessThan(0);
   });
 
-  it('FLAP_IMPULSE matches requirement (-12.5)', () => {
-    expect(GAME_CONFIG.FLAP_IMPULSE).toBe(-12.5);
+  it('FLAP_IMPULSE matches tuned value (-7.5)', () => {
+    expect(GAME_CONFIG.FLAP_IMPULSE).toBe(-7.5);
   });
 
-  it('MAX_FALL_SPEED matches requirement (14.0)', () => {
-    expect(GAME_CONFIG.MAX_FALL_SPEED).toBe(14.0);
+  it('MAX_FALL_SPEED matches tuned value (9.0)', () => {
+    expect(GAME_CONFIG.MAX_FALL_SPEED).toBe(9.0);
   });
 
   it('HITBOX_FORGIVENESS is 85% (0.85)', () => {

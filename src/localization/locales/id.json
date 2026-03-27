@@ -1,0 +1,149 @@
+{
+  "common": {
+    "back": "Kembali",
+    "ok": "OK",
+    "cancel": "Batal",
+    "retry": "Coba Lagi",
+    "loading": "Memuat...",
+    "error": "Kesalahan",
+    "coins": "Koin",
+    "gems": "Permata",
+    "settings": "Pengaturan",
+    "close": "Tutup"
+  },
+  "splash": {
+    "loading": "Memuat..."
+  },
+  "mainMenu": {
+    "play": "Main",
+    "dailyChallenge": "Tantangan Harian",
+    "leaderboard": "Papan Peringkat",
+    "shop": "Toko",
+    "achievements": "Pencapaian",
+    "settings": "Pengaturan",
+    "profile": "Profil",
+    "zenMode": "Mode Zen"
+  },
+  "game": {
+    "tapToStart": "Ketuk untuk Mulai",
+    "getReady": "Bersiaplah!",
+    "score": "Skor",
+    "paused": "Dijeda",
+    "resume": "Lanjutkan",
+    "quit": "Keluar",
+    "newHighScore": "Skor Tertinggi Baru!",
+    "ftue_tap": "Ketuk di mana saja untuk terbang",
+    "ftue_avoid": "Hindari rintangan",
+    "ftue_coins": "Kumpulkan koin untuk hadiah"
+  },
+  "gameOver": {
+    "title": "Game Over",
+    "score": "Skor",
+    "bestScore": "Terbaik",
+    "continue": "Lanjutkan",
+    "watchAd": "Tonton Iklan untuk Lanjut",
+    "restart": "Main Lagi",
+    "home": "Beranda",
+    "share": "Bagikan"
+  },
+  "leaderboard": {
+    "title": "Papan Peringkat",
+    "friends": "Teman",
+    "global": "Global",
+    "rank": "Peringkat",
+    "player": "Pemain",
+    "score": "Skor",
+    "empty": "Belum ada skor. Jadilah yang pertama!",
+    "addFriend": "Tambah Teman"
+  },
+  "shop": {
+    "title": "Toko",
+    "skins": "Skin Burung",
+    "iap": "Hapus Iklan & Lainnya",
+    "equipped": "Dipakai",
+    "equip": "Pakai",
+    "buy": "Beli",
+    "notEnoughCoins": "Koin tidak cukup",
+    "notEnoughGems": "Permata tidak cukup",
+    "removeAds": "Hapus Iklan",
+    "removeAdsDesc": "Tidak ada gangguan lagi, selamanya",
+    "zenMode": "Mode Zen",
+    "zenModeDesc": "Terbang tanpa rintangan. Zen murni.",
+    "seasonPass": "Season Pass",
+    "seasonPassDesc": "8 minggu hadiah eksklusif",
+    "starterPack": "Paket Pemula",
+    "starterPackDesc": "50 permata + Skin Pioneer",
+    "gemPack1": "50 Permata",
+    "gemPack2": "250 Permata",
+    "gemPack3": "1000 Permata",
+    "weeklyFreeSkin": "Skin Gratis Mingguan",
+    "claimFree": "Klaim Gratis"
+  },
+  "achievements": {
+    "title": "Pencapaian",
+    "unlocked": "Terbuka",
+    "locked": "Terkunci",
+    "reward": "Hadiah"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "sound": "Suara",
+    "music": "Musik",
+    "haptics": "Getaran",
+    "notifications": "Notifikasi",
+    "language": "Bahasa",
+    "colorBlind": "Mode Buta Warna",
+    "deleteData": "Hapus Data Saya",
+    "deleteDataConfirm": "Ini akan menghapus semua data Anda secara permanen. Anda yakin?",
+    "signOut": "Keluar",
+    "version": "Versi",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Ketentuan Layanan"
+  },
+  "dailyChallenge": {
+    "title": "Tantangan Harian",
+    "todaysMission": "Misi Hari Ini",
+    "reward": "Hadiah",
+    "complete": "Tantangan Selesai!",
+    "play": "Main Sekarang",
+    "noChallenge": "Tidak ada tantangan hari ini. Cek lagi nanti!",
+    "resetsAt": "Tantangan direset tengah malam UTC"
+  },
+  "profile": {
+    "title": "Profil",
+    "bestScore": "Skor Terbaik",
+    "gamesPlayed": "Game Dimainkan",
+    "totalCoins": "Total Koin",
+    "skinsOwned": "Skin Dimiliki",
+    "inviteFriends": "Undang Teman",
+    "referralDesc": "Bagikan kode Anda. Kalian berdua dapat 200 koin saat mereka main pertama kali!",
+    "copyCode": "Salin",
+    "shareInvite": "Bagikan Tautan Undangan",
+    "signInToGetCode": "Masuk untuk mendapatkan kode referral Anda",
+    "guest": "Tamu",
+    "signInPrompt": "Masuk dengan Google untuk menyimpan progres"
+  },
+  "seasonPass": {
+    "title": "Season Pass",
+    "free": "Gratis",
+    "premium": "Premium",
+    "currentTier": "Tier Saat Ini",
+    "upgrade": "Upgrade ke Premium",
+    "daysLeft": "{{days}} hari lagi",
+    "completed": "Season Selesai!"
+  },
+  "privacy": {
+    "attTitle": "Bantu Sky Pulse Tetap Gratis",
+    "attMessage": "Izinkan pelacakan untuk melihat iklan yang relevan dan mendukung pengembangan.",
+    "attAllow": "Izinkan",
+    "attDeny": "Nanti Saja",
+    "ageGateTitle": "Masukkan Tahun Lahir Anda",
+    "ageGateHint": "Kami memerlukan ini untuk menampilkan konten yang sesuai"
+  },
+  "notifications": {
+    "promptTitle": "Tetap Terhubung",
+    "promptMessage": "Dapatkan notifikasi tentang tantangan harian dan acara spesial!",
+    "allow": "Aktifkan Notifikasi",
+    "notNow": "Nanti Saja"
+  }
+}

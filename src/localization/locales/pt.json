@@ -1,0 +1,149 @@
+{
+  "common": {
+    "back": "Voltar",
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "retry": "Tentar Novamente",
+    "loading": "Carregando...",
+    "error": "Erro",
+    "coins": "Moedas",
+    "gems": "Gemas",
+    "settings": "Configurações",
+    "close": "Fechar"
+  },
+  "splash": {
+    "loading": "Carregando..."
+  },
+  "mainMenu": {
+    "play": "Jogar",
+    "dailyChallenge": "Desafio Diário",
+    "leaderboard": "Ranking",
+    "shop": "Loja",
+    "achievements": "Conquistas",
+    "settings": "Configurações",
+    "profile": "Perfil",
+    "zenMode": "Modo Zen"
+  },
+  "game": {
+    "tapToStart": "Toque para Começar",
+    "getReady": "Prepare-se!",
+    "score": "Pontos",
+    "paused": "Pausado",
+    "resume": "Continuar",
+    "quit": "Sair",
+    "newHighScore": "Nova Pontuação Máxima!",
+    "ftue_tap": "Toque em qualquer lugar para voar",
+    "ftue_avoid": "Evite os obstáculos",
+    "ftue_coins": "Colete moedas para recompensas"
+  },
+  "gameOver": {
+    "title": "Fim de Jogo",
+    "score": "Pontos",
+    "bestScore": "Melhor",
+    "continue": "Continuar",
+    "watchAd": "Assista Anúncio para Continuar",
+    "restart": "Jogar Novamente",
+    "home": "Início",
+    "share": "Compartilhar"
+  },
+  "leaderboard": {
+    "title": "Ranking",
+    "friends": "Amigos",
+    "global": "Global",
+    "rank": "Posição",
+    "player": "Jogador",
+    "score": "Pontos",
+    "empty": "Nenhuma pontuação ainda. Seja o primeiro!",
+    "addFriend": "Adicionar Amigo"
+  },
+  "shop": {
+    "title": "Loja",
+    "skins": "Skins de Pássaro",
+    "iap": "Remover Anúncios e Mais",
+    "equipped": "Equipado",
+    "equip": "Equipar",
+    "buy": "Comprar",
+    "notEnoughCoins": "Moedas insuficientes",
+    "notEnoughGems": "Gemas insuficientes",
+    "removeAds": "Remover Anúncios",
+    "removeAdsDesc": "Sem mais interrupções, nunca",
+    "zenMode": "Modo Zen",
+    "zenModeDesc": "Voe sem obstáculos. Zen puro.",
+    "seasonPass": "Passe de Temporada",
+    "seasonPassDesc": "8 semanas de recompensas exclusivas",
+    "starterPack": "Pacote Inicial",
+    "starterPackDesc": "50 gemas + Skin Pioneer",
+    "gemPack1": "50 Gemas",
+    "gemPack2": "250 Gemas",
+    "gemPack3": "1000 Gemas",
+    "weeklyFreeSkin": "Skin Grátis Semanal",
+    "claimFree": "Reivindicar Grátis"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "unlocked": "Desbloqueado",
+    "locked": "Bloqueado",
+    "reward": "Recompensa"
+  },
+  "settings": {
+    "title": "Configurações",
+    "sound": "Som",
+    "music": "Música",
+    "haptics": "Vibração",
+    "notifications": "Notificações",
+    "language": "Idioma",
+    "colorBlind": "Modo Daltonismo",
+    "deleteData": "Excluir Meus Dados",
+    "deleteDataConfirm": "Isso excluirá permanentemente todos os seus dados. Tem certeza?",
+    "signOut": "Sair da Conta",
+    "version": "Versão",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos de Serviço"
+  },
+  "dailyChallenge": {
+    "title": "Desafio Diário",
+    "todaysMission": "Missão de Hoje",
+    "reward": "Recompensa",
+    "complete": "Desafio Completo!",
+    "play": "Jogar Agora",
+    "noChallenge": "Nenhum desafio hoje. Volte mais tarde!",
+    "resetsAt": "O desafio reinicia à meia-noite UTC"
+  },
+  "profile": {
+    "title": "Perfil",
+    "bestScore": "Melhor Pontuação",
+    "gamesPlayed": "Jogos Jogados",
+    "totalCoins": "Total de Moedas",
+    "skinsOwned": "Skins",
+    "inviteFriends": "Convidar Amigos",
+    "referralDesc": "Compartilhe seu código. Vocês dois ganham 200 moedas quando eles jogarem pela primeira vez!",
+    "copyCode": "Copiar",
+    "shareInvite": "Compartilhar Link de Convite",
+    "signInToGetCode": "Faça login para obter seu código de indicação",
+    "guest": "Visitante",
+    "signInPrompt": "Entre com o Google para salvar o progresso"
+  },
+  "seasonPass": {
+    "title": "Passe de Temporada",
+    "free": "Grátis",
+    "premium": "Premium",
+    "currentTier": "Tier Atual",
+    "upgrade": "Fazer Upgrade para Premium",
+    "daysLeft": "{{days}} dias restantes",
+    "completed": "Temporada Completa!"
+  },
+  "privacy": {
+    "attTitle": "Ajude a Manter o Sky Pulse Grátis",
+    "attMessage": "Permita o rastreamento para ver anúncios relevantes e apoiar o desenvolvimento.",
+    "attAllow": "Permitir",
+    "attDeny": "Agora Não",
+    "ageGateTitle": "Insira Seu Ano de Nascimento",
+    "ageGateHint": "Precisamos disso para mostrar conteúdo apropriado"
+  },
+  "notifications": {
+    "promptTitle": "Fique por Dentro",
+    "promptMessage": "Receba notificações sobre desafios diários e eventos especiais!",
+    "allow": "Ativar Notificações",
+    "notNow": "Agora Não"
+  }
+}

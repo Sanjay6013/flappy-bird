@@ -80,12 +80,7 @@ export function tickGameLoop(
   state.frameCount++;
 
   // Tick physics
-  tickPhysicsFrame(
-    state.player,
-    state.physicsWorld,
-    delta,
-    state.gravityOverride ?? undefined,
-  );
+  tickPhysicsFrame(state.player, state.physicsWorld, delta, state.gravityOverride ?? undefined);
 
   // Record ghost frame for current run
   recordGhostFrame(state.player);
@@ -98,10 +93,7 @@ export function tickGameLoop(
     const speed = getObstacleSpeed(state.score);
     Matter_moveObstacle(obs, speed);
     // Score when player passes obstacle centre
-    if (
-      !obs.scored &&
-      obs.topBody.position.x < state.player.body.position.x - 40
-    ) {
+    if (!obs.scored && obs.topBody.position.x < state.player.body.position.x - 40) {
       obs.scored = true;
       state.score++;
       onScore(state.score);
@@ -140,7 +132,6 @@ function getObstacleSpeed(score: number): number {
 
 // Inline matter-js body move helpers (avoid circular imports)
 import Matter from 'matter-js';
-import type {CoinEntity} from '../entities/CoinEntity';
 
 function Matter_moveObstacle(obs: ObstaclePair, speed: number): void {
   Matter.Body.setPosition(obs.topBody, {

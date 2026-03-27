@@ -5,7 +5,7 @@
  */
 
 import React, {useEffect, useRef} from 'react';
-import {Text, StyleSheet, Animated} from 'react-native';
+import {StyleSheet, Animated} from 'react-native';
 import {isMilestone} from '@/game/systems/ScoreSystem';
 
 interface ScoreCounterProps {
@@ -14,7 +14,7 @@ interface ScoreCounterProps {
 
 export const ScoreCounter: React.FC<ScoreCounterProps> = ({score}) => {
   const scale = useRef(new Animated.Value(1)).current;
-  const color = useRef(new Animated.Value(0)).current;
+  const color = useRef(new Animated.Value(0)).current; // eslint-disable-line @typescript-eslint/no-unused-vars
 
   useEffect(() => {
     if (score > 0) {
@@ -29,11 +29,7 @@ export const ScoreCounter: React.FC<ScoreCounterProps> = ({score}) => {
   const textColor = isMilestone(score) ? '#FF6B6B' : 'white';
 
   return (
-    <Animated.Text
-      style={[
-        styles.score,
-        {transform: [{scale}], color: textColor},
-      ]}>
+    <Animated.Text style={[styles.score, {transform: [{scale}], color: textColor}]}>
       {score}
     </Animated.Text>
   );

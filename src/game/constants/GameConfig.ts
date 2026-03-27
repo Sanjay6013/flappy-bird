@@ -7,10 +7,10 @@
  */
 
 export const GAME_CONFIG = {
-  // Physics
-  GRAVITY: 0.65,
-  FLAP_IMPULSE: -12.5,
-  MAX_FALL_SPEED: 14.0,
+  // Physics (tuned for smooth Flappy-Bird feel on ~800px screens)
+  GRAVITY: 0.40,
+  FLAP_IMPULSE: -7.5,
+  MAX_FALL_SPEED: 9.0,
 
   // Obstacle
   OBSTACLE_SPEED_BASE: 3.5,
@@ -56,3 +56,19 @@ export const GAME_CONFIG = {
 } as const;
 
 export type GameConfig = typeof GAME_CONFIG;
+
+export type DifficultyLevel = 'easy' | 'normal' | 'hard';
+
+export const DIFFICULTY_PRESETS: Record<
+  DifficultyLevel,
+  {
+    speedMultiplier: number;
+    gapMultiplier: number;
+    spawnMultiplier: number;
+    gravityMultiplier: number;
+  }
+> = {
+  easy: {speedMultiplier: 0.7, gapMultiplier: 1.3, spawnMultiplier: 1.35, gravityMultiplier: 0.85},
+  normal: {speedMultiplier: 1.0, gapMultiplier: 1.0, spawnMultiplier: 1.0, gravityMultiplier: 1.0},
+  hard: {speedMultiplier: 1.35, gapMultiplier: 0.8, spawnMultiplier: 0.8, gravityMultiplier: 1.15},
+};

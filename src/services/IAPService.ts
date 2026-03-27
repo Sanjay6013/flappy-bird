@@ -24,10 +24,10 @@ export const IAP_SKUS = {
   REMOVE_ADS: 'com.skypulse.remove_ads',
   STARTER_PACK: 'com.skypulse.starter_pack',
   ZEN_MODE: 'com.skypulse.zen_mode',
-  GEM_PACK_SMALL: 'com.skypulse.gems_small',   // $0.99
+  GEM_PACK_SMALL: 'com.skypulse.gems_small', // $0.99
   GEM_PACK_MEDIUM: 'com.skypulse.gems_medium', // $3.99
-  GEM_PACK_LARGE: 'com.skypulse.gems_large',   // $9.99
-  SEASON_PASS: 'com.skypulse.season_pass',     // $3.99/8 weeks
+  GEM_PACK_LARGE: 'com.skypulse.gems_large', // $9.99
+  SEASON_PASS: 'com.skypulse.season_pass', // $3.99/8 weeks
 } as const;
 
 let purchaseUpdateSub: ReturnType<typeof purchaseUpdatedListener> | null = null;
@@ -72,9 +72,8 @@ export const IAPService = {
       const verify = functions().httpsCallable('verifyPurchase');
       const result = await verify({
         productId: purchase.productId,
-        purchaseToken: Platform.OS === 'android'
-          ? purchase.purchaseToken
-          : purchase.transactionReceipt,
+        purchaseToken:
+          Platform.OS === 'android' ? purchase.purchaseToken : purchase.transactionReceipt,
         platform: Platform.OS,
       });
       return (result.data as {valid: boolean}).valid;

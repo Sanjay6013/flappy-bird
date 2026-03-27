@@ -10,6 +10,7 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import type {RootStackParamList} from './types';
 import SplashScreen from '@/screens/SplashScreen';
+import SignInScreen from '@/screens/SignInScreen';
 import MainMenuScreen from '@/screens/MainMenuScreen';
 import GameScreen from '@/screens/GameScreen';
 import GameOverScreen from '@/screens/GameOverScreen';
@@ -22,9 +23,27 @@ import PlayerProfileScreen from '@/screens/PlayerProfileScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+const linking = {
+  prefixes: ['skypulse://', 'https://skypulse.page.link'],
+  config: {
+    screens: {
+      Game: {
+        path: 'challenge',
+        parse: {
+          score: (score: string) => parseInt(score, 10),
+        },
+      },
+      DailyChallenge: 'daily',
+      PlayerProfile: 'profile',
+      Shop: 'shop',
+      Leaderboard: 'leaderboard',
+    },
+  },
+};
+
 export const AppNavigator: React.FC = () => {
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <Stack.Navigator
         initialRouteName="Splash"
         screenOptions={{
@@ -33,6 +52,11 @@ export const AppNavigator: React.FC = () => {
           gestureEnabled: false,
         }}>
         <Stack.Screen name="Splash" component={SplashScreen} />
+        <Stack.Screen
+          name="SignIn"
+          component={SignInScreen}
+          options={{animation: 'slide_from_bottom'}}
+        />
         <Stack.Screen name="MainMenu" component={MainMenuScreen} />
         <Stack.Screen
           name="Game"

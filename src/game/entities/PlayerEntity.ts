@@ -6,6 +6,7 @@
 
 import Matter from 'matter-js';
 import {PHYSICS_CONFIG} from '../constants/PhysicsConfig';
+import {GAME_CONFIG} from '../constants/GameConfig';
 import {getRemoteNumber} from '@/config/remoteConfig';
 
 export interface PlayerEntity {
@@ -59,16 +60,16 @@ export function createPlayerEntity(
   };
 }
 
-export function applyFlapImpulse(entity: PlayerEntity): void {
-  const flapImpulse = getRemoteNumber('flap_impulse', -12.5);
+export function applyFlapImpulse(entity: PlayerEntity, impulseOverride?: number): void {
+  const flapImpulse = impulseOverride ?? getRemoteNumber('flap_impulse', GAME_CONFIG.FLAP_IMPULSE);
   Matter.Body.setVelocity(entity.body, {
     x: entity.body.velocity.x,
     y: flapImpulse,
   });
 }
 
-export function capFallSpeed(entity: PlayerEntity): void {
-  const maxFallSpeed = getRemoteNumber('max_fall_speed', 14.0);
+export function capFallSpeed(entity: PlayerEntity, maxSpeedOverride?: number): void {
+  const maxFallSpeed = maxSpeedOverride ?? getRemoteNumber('max_fall_speed', GAME_CONFIG.MAX_FALL_SPEED);
   if (entity.body.velocity.y > maxFallSpeed) {
     Matter.Body.setVelocity(entity.body, {
       x: entity.body.velocity.x,

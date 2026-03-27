@@ -55,13 +55,10 @@ export function createObstaclePair(
   const topHeight = gapCentreY - halfGap;
   const bottomHeight = screenHeight - (gapCentreY + halfGap);
 
-  const topBody = Matter.Bodies.rectangle(
-    x,
-    topHeight / 2,
-    PIPE_WIDTH,
-    topHeight,
-    {...PHYSICS_CONFIG.OBSTACLE, label: 'obstacle_top'},
-  );
+  const topBody = Matter.Bodies.rectangle(x, topHeight / 2, PIPE_WIDTH, topHeight, {
+    ...PHYSICS_CONFIG.OBSTACLE,
+    label: 'obstacle_top',
+  });
 
   const bottomBody = Matter.Bodies.rectangle(
     x,

@@ -13,6 +13,7 @@ import {AdService} from '@/services/AdService';
 import {AnalyticsService} from '@/services/AnalyticsService';
 import {StorageService} from '@/services/StorageService';
 import {LeaderboardService} from '@/services/LeaderboardService';
+import {AchievementService} from '@/services/AchievementService';
 
 export function useGameState() {
   const {
@@ -45,7 +46,30 @@ export function useGameState() {
 
   const handleScore = useCallback(() => {
     incrementScore();
+
+    // Track daily challenge progress and detect completion
+    const dcBefore = useProgressStore.getState().dailyChallenge;
+    const wasCompleted = dcBefore?.completed ?? true;
     updateDailyChallengeProgress(1);
+    const dcAfter = useProgressStore.getState().dailyChallenge;
+
+    if (dcAfter && !wasCompleted && dcAfter.completed) {
+      // Daily challenge just completed — increment lifetime counter
+      const player = usePlayerStore.getState();
+      player.incrementDailyChallengesCompleted();
+      StorageService.setDailyChallengesCompleted(
+        usePlayerStore.getState().dailyChallengesCompleted,
+      ).catch(() => {});
+    }
+
+    // Persist daily challenge progress so it survives app restarts
+    if (dcAfter) {
+      StorageService.setDailyChallengeProgress(
+        dcAfter.date,
+        dcAfter.current,
+        dcAfter.completed,
+      ).catch(() => {});
+    }
   }, [incrementScore, updateDailyChallengeProgress]);
 
   const handleCoinCollected = useCallback(
@@ -68,25 +92,44 @@ export function useGameState() {
 
     const sessionDuration = Date.now() - sessionStartTime.current;
 
+    // Read live state from Zustand — avoids stale closure values.
+    // handleDeath is captured once by the collision handler (mount) and
+    // the game loop (countdown end), so closure values would be stale.
+    const {
+      score: currentScore,
+      bestScore: currentBestScore,
+      coinsThisRun: currentCoins,
+      gemsThisRun: currentGems,
+    } = useGameStore.getState();
+
     // Persist best score
-    if (score > bestScore) {
-      await StorageService.setBestScore(score);
-      setBestScore(score);
-      await AnalyticsService.trackNewBest(score);
+    if (currentScore > currentBestScore) {
+      await StorageService.setBestScore(currentScore);
+      setBestScore(currentScore);
+      await AnalyticsService.trackNewBest(currentScore);
     }
 
-    // Update player lifetime stats
-    updateLifetimeStats(score, coinsThisRun, gemsThisRun);
+    // Update player lifetime stats (must happen before achievement check)
+    updateLifetimeStats(currentScore, currentCoins, currentGems);
 
-    // Submit to leaderboard
-    await LeaderboardService.submitScore(score);
+    // Check achievements — grants rewards and updates store
+    // Fire-and-forget so it doesn't block the game-over transition
+    AchievementService.checkAchievements().catch(() => {});
+
+    // Persist updated coin/gem totals to AsyncStorage
+    const {coins, gems} = usePlayerStore.getState();
+    await StorageService.setCoins(coins);
+    await StorageService.setGems(gems);
+
+    // Submit to leaderboard (fire-and-forget — never block game-over UI)
+    LeaderboardService.submitScore(currentScore).catch(() => {});
 
     // Track analytics
     await AnalyticsService.trackGameOver({
-      score,
-      bestScore: Math.max(score, bestScore),
-      coinsEarned: coinsThisRun,
-      gemsEarned: gemsThisRun,
+      score: currentScore,
+      bestScore: Math.max(currentScore, currentBestScore),
+      coinsEarned: currentCoins,
+      gemsEarned: currentGems,
       usedContinue: false,
       sessionDurationMs: sessionDuration,
     });
@@ -95,16 +138,7 @@ export function useGameState() {
     AdService.onGameOver();
 
     setPhase('dead');
-  }, [
-    onGameOver,
-    score,
-    bestScore,
-    coinsThisRun,
-    gemsThisRun,
-    setBestScore,
-    updateLifetimeStats,
-    setPhase,
-  ]);
+  }, [onGameOver, setBestScore, updateLifetimeStats, setPhase]);
 
   const handleContinue = useCallback(() => {
     onContinue();

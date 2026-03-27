@@ -1,0 +1,149 @@
+{
+  "common": {
+    "back": "Back",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Error",
+    "coins": "Coins",
+    "gems": "Gems",
+    "settings": "Settings",
+    "close": "Close"
+  },
+  "splash": {
+    "loading": "Loading..."
+  },
+  "mainMenu": {
+    "play": "Play",
+    "dailyChallenge": "Daily Challenge",
+    "leaderboard": "Leaderboard",
+    "shop": "Shop",
+    "achievements": "Achievements",
+    "settings": "Settings",
+    "profile": "Profile",
+    "zenMode": "Zen Mode"
+  },
+  "game": {
+    "tapToStart": "Tap to Start",
+    "getReady": "Get Ready!",
+    "score": "Score",
+    "paused": "Paused",
+    "resume": "Resume",
+    "quit": "Quit",
+    "newHighScore": "New High Score!",
+    "ftue_tap": "Tap anywhere to flap",
+    "ftue_avoid": "Avoid the obstacles",
+    "ftue_coins": "Collect coins for rewards"
+  },
+  "gameOver": {
+    "title": "Game Over",
+    "score": "Score",
+    "bestScore": "Best",
+    "continue": "Continue",
+    "watchAd": "Watch Ad to Continue",
+    "restart": "Play Again",
+    "home": "Home",
+    "share": "Share"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "friends": "Friends",
+    "global": "Global",
+    "rank": "Rank",
+    "player": "Player",
+    "score": "Score",
+    "empty": "No scores yet. Be the first!",
+    "addFriend": "Add Friend"
+  },
+  "shop": {
+    "title": "Shop",
+    "skins": "Bird Skins",
+    "iap": "Remove Ads & More",
+    "equipped": "Equipped",
+    "equip": "Equip",
+    "buy": "Buy",
+    "notEnoughCoins": "Not enough coins",
+    "notEnoughGems": "Not enough gems",
+    "removeAds": "Remove Ads",
+    "removeAdsDesc": "No more interruptions, ever",
+    "zenMode": "Zen Mode",
+    "zenModeDesc": "Fly without obstacles. Pure zen.",
+    "seasonPass": "Season Pass",
+    "seasonPassDesc": "8 weeks of exclusive rewards",
+    "starterPack": "Starter Pack",
+    "starterPackDesc": "50 gems + Pioneer Skin",
+    "gemPack1": "50 Gems",
+    "gemPack2": "250 Gems",
+    "gemPack3": "1000 Gems",
+    "weeklyFreeSkin": "Free Weekly Skin",
+    "claimFree": "Claim Free"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "reward": "Reward"
+  },
+  "settings": {
+    "title": "Settings",
+    "sound": "Sound",
+    "music": "Music",
+    "haptics": "Haptics",
+    "notifications": "Notifications",
+    "language": "Language",
+    "colorBlind": "Color Blind Mode",
+    "deleteData": "Delete My Data",
+    "deleteDataConfirm": "This will permanently delete all your data. Are you sure?",
+    "signOut": "Sign Out",
+    "version": "Version",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "dailyChallenge": {
+    "title": "Daily Challenge",
+    "todaysMission": "Today's Mission",
+    "reward": "Reward",
+    "complete": "Challenge Complete!",
+    "play": "Play Now",
+    "noChallenge": "No challenge today. Check back later!",
+    "resetsAt": "Challenge resets at midnight UTC"
+  },
+  "profile": {
+    "title": "Profile",
+    "bestScore": "Best Score",
+    "gamesPlayed": "Games Played",
+    "totalCoins": "Total Coins",
+    "skinsOwned": "Skins Owned",
+    "inviteFriends": "Invite Friends",
+    "referralDesc": "Share your code. You both get 200 coins when they play their first game!",
+    "copyCode": "Copy",
+    "shareInvite": "Share Invite Link",
+    "signInToGetCode": "Sign in to get your referral code",
+    "guest": "Guest",
+    "signInPrompt": "Sign in with Google to save progress"
+  },
+  "seasonPass": {
+    "title": "Season Pass",
+    "free": "Free",
+    "premium": "Premium",
+    "currentTier": "Current Tier",
+    "upgrade": "Upgrade to Premium",
+    "daysLeft": "{{days}} days left",
+    "completed": "Season Complete!"
+  },
+  "privacy": {
+    "attTitle": "Help Keep Sky Pulse Free",
+    "attMessage": "Allow tracking to see relevant ads and support development. You can change this later in Settings.",
+    "attAllow": "Allow",
+    "attDeny": "Not Now",
+    "ageGateTitle": "Enter Your Birth Year",
+    "ageGateHint": "We need this to show you appropriate content"
+  },
+  "notifications": {
+    "promptTitle": "Stay in the Loop",
+    "promptMessage": "Get notified about daily challenges and special events!",
+    "allow": "Enable Notifications",
+    "notNow": "Not Now"
+  }
+}

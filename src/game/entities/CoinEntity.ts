@@ -19,11 +19,7 @@ export interface CoinEntity {
 const COIN_RADIUS = 12;
 const GEM_RADIUS = 14;
 
-export function createCoinEntity(
-  x: number,
-  y: number,
-  type: CoinType = 'gold',
-): CoinEntity {
+export function createCoinEntity(x: number, y: number, type: CoinType = 'gold'): CoinEntity {
   const radius = type === 'gem' ? GEM_RADIUS : COIN_RADIUS;
   const body = Matter.Bodies.circle(x, y, radius, {
     ...PHYSICS_CONFIG.COIN,

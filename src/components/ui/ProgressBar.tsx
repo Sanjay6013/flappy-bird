@@ -5,6 +5,7 @@
 import React from 'react';
 import {View, Text, StyleSheet, type StyleProp, type ViewStyle} from 'react-native';
 import Animated, {useAnimatedStyle, withTiming} from 'react-native-reanimated';
+import {colors} from '@/theme';
 
 interface ProgressBarProps {
   progress: number; // 0..1
@@ -18,8 +19,8 @@ interface ProgressBarProps {
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
   progress,
-  color = '#FFD700',
-  backgroundColor = '#0F3460',
+  color = colors.gold,
+  backgroundColor = colors.surfaceLight,
   height = 12,
   showLabel = false,
   label,
@@ -41,11 +42,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       )}
       <View style={[styles.track, {backgroundColor, height, borderRadius: height / 2}]}>
         <Animated.View
-          style={[
-            styles.fill,
-            fillStyle,
-            {backgroundColor: color, borderRadius: height / 2},
-          ]}
+          style={[styles.fill, fillStyle, {backgroundColor: color, borderRadius: height / 2}]}
         />
       </View>
     </View>
@@ -60,6 +57,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: 4,
   },
-  label: {color: '#A8DADC', fontSize: 12},
-  percent: {color: '#FFD700', fontSize: 12, fontWeight: '700'},
+  label: {color: colors.textSecondary, fontSize: 12},
+  percent: {color: colors.gold, fontSize: 12, fontWeight: '700'},
 });

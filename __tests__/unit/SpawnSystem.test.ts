@@ -140,8 +140,10 @@ describe('cleanupOffScreen', () => {
 
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [offScreenObstacle],
       coins: [],
+      gravityZones: [],
     };
 
     (removeBodiesFromWorld as jest.Mock).mockClear();
@@ -159,8 +161,10 @@ describe('cleanupOffScreen', () => {
 
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [onScreenObstacle],
       coins: [],
+      gravityZones: [],
     };
 
     const result = cleanupOffScreen(state, mockWorld);
@@ -178,8 +182,10 @@ describe('cleanupOffScreen', () => {
 
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [],
       coins: [coin],
+      gravityZones: [],
     };
 
     (removeBodiesFromWorld as jest.Mock).mockClear();
@@ -198,8 +204,10 @@ describe('cleanupOffScreen', () => {
 
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [],
       coins: [coin],
+      gravityZones: [],
     };
 
     const result = cleanupOffScreen(state, mockWorld);
@@ -217,8 +225,10 @@ describe('cleanupOffScreen', () => {
 
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [],
       coins: [coin],
+      gravityZones: [],
     };
 
     const result = cleanupOffScreen(state, mockWorld);
@@ -229,8 +239,10 @@ describe('cleanupOffScreen', () => {
     (removeBodiesFromWorld as jest.Mock).mockClear();
     const state: SpawnState = {
       lastSpawnTime: 0,
+      lastGravityZoneTime: 0,
       obstacles: [],
       coins: [],
+      gravityZones: [],
     };
     cleanupOffScreen(state, mockWorld);
     expect(removeBodiesFromWorld).not.toHaveBeenCalled();

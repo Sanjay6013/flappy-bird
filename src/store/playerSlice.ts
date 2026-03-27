@@ -25,6 +25,7 @@ export interface PlayerStore {
   /** Player's year of birth (0 = not set) */
   birthYear: number;
   isUnderAge: boolean;
+  dailyChallengesCompleted: number;
   removeAds: boolean;
   zenModeUnlocked: boolean;
   starterPackPurchased: boolean;
@@ -40,10 +41,15 @@ export interface PlayerStore {
   addGems: (amount: number) => void;
   spendGems: (amount: number) => boolean;
   setBirthYear: (year: number) => void;
+  incrementDailyChallengesCompleted: () => void;
+  setDailyChallengesCompleted: (count: number) => void;
   setRemoveAds: (value: boolean) => void;
   setZenMode: (value: boolean) => void;
+  setStarterPackPurchased: (value: boolean) => void;
   updateLifetimeStats: (score: number, coins: number, gems: number) => void;
   setReferralCode: (code: string) => void;
+  lastPurchaseResult: {productId: string; success: boolean} | null;
+  setPurchaseResult: (result: {productId: string; success: boolean} | null) => void;
 }
 
 export const usePlayerStore = create<PlayerStore>((set, get) => ({
@@ -63,9 +69,11 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
   ageVerified: false,
   birthYear: 0,
   isUnderAge: false,
+  dailyChallengesCompleted: 0,
   removeAds: false,
   zenModeUnlocked: false,
   starterPackPurchased: false,
+  lastPurchaseResult: null,
 
   setUserId: userId => set({userId}),
   setDisplayName: displayName => set({displayName}),
@@ -110,8 +118,12 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     set({birthYear: year, ageVerified: true, isUnderAge: age < 13});
   },
 
+  incrementDailyChallengesCompleted: () =>
+    set(state => ({dailyChallengesCompleted: state.dailyChallengesCompleted + 1})),
+  setDailyChallengesCompleted: count => set({dailyChallengesCompleted: count}),
   setRemoveAds: removeAds => set({removeAds}),
   setZenMode: zenModeUnlocked => set({zenModeUnlocked}),
+  setStarterPackPurchased: starterPackPurchased => set({starterPackPurchased}),
 
   updateLifetimeStats: (score, coins, gems) =>
     set(state => ({
@@ -124,4 +136,5 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     })),
 
   setReferralCode: code => set({referralCode: code}),
+  setPurchaseResult: result => set({lastPurchaseResult: result}),
 }));

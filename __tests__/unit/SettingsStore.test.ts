@@ -4,21 +4,18 @@
  * Covers: toggles, language, ATT, consent, graphics quality
  */
 
-import {act} from '@testing-library/react-native';
 import {useSettingsStore} from '../../src/store/settingsSlice';
 
 beforeEach(() => {
-  act(() => {
-    useSettingsStore.setState({
-      soundEnabled: true,
-      musicEnabled: true,
-      hapticsEnabled: true,
-      notificationsEnabled: false,
-      language: 'en',
-      attGranted: null,
-      consentObtained: false,
-      highQuality: true,
-    });
+  useSettingsStore.setState({
+    soundEnabled: true,
+    musicEnabled: true,
+    hapticsEnabled: true,
+    notificationsEnabled: false,
+    language: 'en',
+    attGranted: null,
+    consentObtained: false,
+    highQuality: true,
   });
 });
 
@@ -58,42 +55,38 @@ describe('initial state', () => {
 
 describe('toggleSound', () => {
   it('turns sound off when on', () => {
-    act(() => useSettingsStore.getState().toggleSound());
+    useSettingsStore.getState().toggleSound();
     expect(useSettingsStore.getState().soundEnabled).toBe(false);
   });
 
   it('turns sound back on after two toggles', () => {
-    act(() => {
-      useSettingsStore.getState().toggleSound();
-      useSettingsStore.getState().toggleSound();
-    });
+    useSettingsStore.getState().toggleSound();
+    useSettingsStore.getState().toggleSound();
     expect(useSettingsStore.getState().soundEnabled).toBe(true);
   });
 });
 
 describe('toggleMusic', () => {
   it('turns music off when on', () => {
-    act(() => useSettingsStore.getState().toggleMusic());
+    useSettingsStore.getState().toggleMusic();
     expect(useSettingsStore.getState().musicEnabled).toBe(false);
   });
 
   it('restores music after double toggle', () => {
-    act(() => {
-      useSettingsStore.getState().toggleMusic();
-      useSettingsStore.getState().toggleMusic();
-    });
+    useSettingsStore.getState().toggleMusic();
+    useSettingsStore.getState().toggleMusic();
     expect(useSettingsStore.getState().musicEnabled).toBe(true);
   });
 });
 
 describe('toggleHaptics', () => {
   it('turns haptics off', () => {
-    act(() => useSettingsStore.getState().toggleHaptics());
+    useSettingsStore.getState().toggleHaptics();
     expect(useSettingsStore.getState().hapticsEnabled).toBe(false);
   });
 
   it('toggles independently from sound and music', () => {
-    act(() => useSettingsStore.getState().toggleHaptics());
+    useSettingsStore.getState().toggleHaptics();
     const s = useSettingsStore.getState();
     expect(s.hapticsEnabled).toBe(false);
     expect(s.soundEnabled).toBe(true);
@@ -103,67 +96,61 @@ describe('toggleHaptics', () => {
 
 describe('setNotifications', () => {
   it('enables notifications', () => {
-    act(() => useSettingsStore.getState().setNotifications(true));
+    useSettingsStore.getState().setNotifications(true);
     expect(useSettingsStore.getState().notificationsEnabled).toBe(true);
   });
 
   it('disables notifications', () => {
-    act(() => {
-      useSettingsStore.getState().setNotifications(true);
-      useSettingsStore.getState().setNotifications(false);
-    });
+    useSettingsStore.getState().setNotifications(true);
+    useSettingsStore.getState().setNotifications(false);
     expect(useSettingsStore.getState().notificationsEnabled).toBe(false);
   });
 });
 
 describe('setLanguage', () => {
   it('changes language to hi', () => {
-    act(() => useSettingsStore.getState().setLanguage('hi'));
+    useSettingsStore.getState().setLanguage('hi');
     expect(useSettingsStore.getState().language).toBe('hi');
   });
 
   it('changes language to id (Indonesian)', () => {
-    act(() => useSettingsStore.getState().setLanguage('id'));
+    useSettingsStore.getState().setLanguage('id');
     expect(useSettingsStore.getState().language).toBe('id');
   });
 });
 
 describe('ATT & GDPR consent', () => {
   it('setATTGranted stores true', () => {
-    act(() => useSettingsStore.getState().setATTGranted(true));
+    useSettingsStore.getState().setATTGranted(true);
     expect(useSettingsStore.getState().attGranted).toBe(true);
   });
 
   it('setATTGranted stores false (denied)', () => {
-    act(() => useSettingsStore.getState().setATTGranted(false));
+    useSettingsStore.getState().setATTGranted(false);
     expect(useSettingsStore.getState().attGranted).toBe(false);
   });
 
   it('setConsentObtained marks consent as obtained', () => {
-    act(() => useSettingsStore.getState().setConsentObtained(true));
+    useSettingsStore.getState().setConsentObtained(true);
     expect(useSettingsStore.getState().consentObtained).toBe(true);
   });
 
   it('setConsentObtained can be revoked (false)', () => {
-    act(() => {
-      useSettingsStore.getState().setConsentObtained(true);
-      useSettingsStore.getState().setConsentObtained(false);
-    });
+    useSettingsStore.getState().setConsentObtained(true);
+    useSettingsStore.getState().setConsentObtained(false);
     expect(useSettingsStore.getState().consentObtained).toBe(false);
   });
 });
 
 describe('graphics quality', () => {
   it('setHighQuality disables high quality mode', () => {
-    act(() => useSettingsStore.getState().setHighQuality(false));
+    useSettingsStore.getState().setHighQuality(false);
     expect(useSettingsStore.getState().highQuality).toBe(false);
   });
 
   it('setHighQuality re-enables high quality mode', () => {
-    act(() => {
-      useSettingsStore.getState().setHighQuality(false);
-      useSettingsStore.getState().setHighQuality(true);
-    });
+    useSettingsStore.getState().setHighQuality(false);
+    useSettingsStore.getState().setHighQuality(true);
     expect(useSettingsStore.getState().highQuality).toBe(true);
   });
 });

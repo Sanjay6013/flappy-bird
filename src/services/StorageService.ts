@@ -26,6 +26,8 @@ const KEYS = {
   GHOST_RUN: '@sky_pulse:ghost_run',
   DAILY_CHALLENGE_DATE: '@sky_pulse:daily_challenge_date',
   DAILY_CHALLENGE_PROGRESS: '@sky_pulse:daily_challenge_progress',
+  DAILY_CHALLENGES_COMPLETED: '@sky_pulse:daily_challenges_completed',
+  SIGN_IN_PROMPTED: '@sky_pulse:sign_in_prompted',
 } as const;
 
 export const StorageService = {
@@ -122,6 +124,14 @@ export const StorageService = {
     await AsyncStorage.setItem(KEYS.ZEN_MODE, String(value));
   },
 
+  async getStarterPack(): Promise<boolean> {
+    return (await AsyncStorage.getItem(KEYS.STARTER_PACK)) === 'true';
+  },
+
+  async setStarterPack(value: boolean): Promise<void> {
+    await AsyncStorage.setItem(KEYS.STARTER_PACK, String(value));
+  },
+
   async getFTUEGamesPlayed(): Promise<number> {
     const val = await AsyncStorage.getItem(KEYS.FTUE_GAMES_PLAYED);
     return val ? parseInt(val, 10) : 0;
@@ -167,7 +177,61 @@ export const StorageService = {
     return val ? JSON.parse(val) : null;
   },
 
+  async getDailyChallengeProgress(): Promise<{
+    date: string;
+    current: number;
+    completed: boolean;
+  } | null> {
+    const val = await AsyncStorage.getItem(KEYS.DAILY_CHALLENGE_PROGRESS);
+    return val ? JSON.parse(val) : null;
+  },
+
+  async setDailyChallengeProgress(
+    date: string,
+    current: number,
+    completed: boolean,
+  ): Promise<void> {
+    await AsyncStorage.setItem(
+      KEYS.DAILY_CHALLENGE_PROGRESS,
+      JSON.stringify({date, current, completed}),
+    );
+  },
+
+  async getDailyChallengesCompleted(): Promise<number> {
+    const val = await AsyncStorage.getItem(KEYS.DAILY_CHALLENGES_COMPLETED);
+    return val ? parseInt(val, 10) : 0;
+  },
+
+  async setDailyChallengesCompleted(count: number): Promise<void> {
+    await AsyncStorage.setItem(KEYS.DAILY_CHALLENGES_COMPLETED, String(count));
+  },
+
+  async getSignInPrompted(): Promise<boolean> {
+    return (await AsyncStorage.getItem(KEYS.SIGN_IN_PROMPTED)) === 'true';
+  },
+
+  async setSignInPrompted(): Promise<void> {
+    await AsyncStorage.setItem(KEYS.SIGN_IN_PROMPTED, 'true');
+  },
+
+  async clearSignInPrompted(): Promise<void> {
+    await AsyncStorage.removeItem(KEYS.SIGN_IN_PROMPTED);
+  },
+
   async clearAll(): Promise<void> {
     await AsyncStorage.multiRemove(Object.values(KEYS));
+  },
+
+  // Generic key-value storage methods
+  async getItem(key: string): Promise<string | null> {
+    return AsyncStorage.getItem(key);
+  },
+
+  async setItem(key: string, value: string): Promise<void> {
+    await AsyncStorage.setItem(key, value);
+  },
+
+  async removeItem(key: string): Promise<void> {
+    await AsyncStorage.removeItem(key);
   },
 };

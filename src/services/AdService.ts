@@ -74,7 +74,7 @@ export const AdService = {
   },
 
   showInterstitial(): Promise<void> {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, _reject) => {
       if (!interstitial) {
         resolve();
         return;
@@ -86,24 +86,18 @@ export const AdService = {
         return;
       }
 
-      const unsubscribeClosed = interstitial.addAdEventListener(
-        AdEventType.CLOSED,
-        () => {
-          unsubscribeClosed();
-          lastInterstitialTime = Date.now();
-          AdService.preloadInterstitial();
-          resolve();
-        },
-      );
+      const unsubscribeClosed = interstitial.addAdEventListener(AdEventType.CLOSED, () => {
+        unsubscribeClosed();
+        lastInterstitialTime = Date.now();
+        AdService.preloadInterstitial();
+        resolve();
+      });
 
-      const unsubscribeError = interstitial.addAdEventListener(
-        AdEventType.ERROR,
-        () => {
-          unsubscribeError();
-          AdService.preloadInterstitial();
-          resolve(); // Don't block game flow on ad error
-        },
-      );
+      const unsubscribeError = interstitial.addAdEventListener(AdEventType.ERROR, () => {
+        unsubscribeError();
+        AdService.preloadInterstitial();
+        resolve(); // Don't block game flow on ad error
+      });
 
       interstitial.show().catch(() => {
         resolve();
@@ -112,10 +106,7 @@ export const AdService = {
     });
   },
 
-  showRewarded(
-    onReward: () => void,
-    onDismissed: () => void,
-  ): void {
+  showRewarded(onReward: () => void, onDismissed: () => void): void {
     if (!rewarded || !rewarded.loaded) {
       onDismissed();
       AdService.preloadRewarded();

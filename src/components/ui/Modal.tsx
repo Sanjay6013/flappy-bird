@@ -18,6 +18,8 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import {colors} from '@/theme';
+import {shadows} from '@/theme';
 
 interface ModalProps {
   visible: boolean;
@@ -55,11 +57,7 @@ export const Modal: React.FC<ModalProps> = ({
   }, [visible]);
 
   return (
-    <RNModal
-      visible={visible}
-      transparent
-      animationType="none"
-      onRequestClose={onClose}>
+    <RNModal visible={visible} transparent animationType="none" onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <Animated.View style={[styles.container, animStyle, style]}>
           {(title || showCloseButton) && (
@@ -82,18 +80,19 @@ export const Modal: React.FC<ModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: colors.overlay,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
   },
   container: {
-    backgroundColor: '#16213E',
+    backgroundColor: colors.surface,
     borderRadius: 24,
     padding: 24,
     width: '100%',
     borderWidth: 1,
-    borderColor: '#0F3460',
+    borderColor: colors.border,
+    ...shadows.modal,
   },
   header: {
     flexDirection: 'row',
@@ -101,14 +100,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
   },
-  title: {color: 'white', fontSize: 20, fontWeight: '800'},
+  title: {color: colors.textPrimary, fontSize: 20, fontWeight: '800'},
   closeButton: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#0F3460',
+    backgroundColor: colors.surfaceLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeText: {color: '#A8DADC', fontSize: 14, fontWeight: '700'},
+  closeText: {color: colors.textSecondary, fontSize: 14, fontWeight: '700'},
 });

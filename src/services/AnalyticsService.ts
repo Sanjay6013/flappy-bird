@@ -6,7 +6,6 @@
  */
 
 import analytics from '@react-native-firebase/analytics';
-import {getFirebaseUserId} from '@/config/firebase';
 
 let initialized = false;
 
@@ -39,7 +38,7 @@ export const AnalyticsService = {
     // Also log as level_end for Firebase funnel support
     await analytics().logLevelEnd({
       level: params.score,
-      success: false,
+      success: 'false' as any,
     });
   },
 
@@ -59,11 +58,7 @@ export const AnalyticsService = {
     await analytics().logEvent('ad_reward_granted', {reason});
   },
 
-  async trackPurchase(params: {
-    productId: string;
-    price: number;
-    currency: string;
-  }): Promise<void> {
+  async trackPurchase(params: {productId: string; price: number; currency: string}): Promise<void> {
     await analytics().logPurchase({
       value: params.price,
       currency: params.currency,
@@ -87,14 +82,6 @@ export const AnalyticsService = {
     });
   },
 
-  async trackDeathClipShared(platform: string): Promise<void> {
-    await analytics().logShare({
-      content_type: 'death_clip',
-      item_id: 'death_clip',
-      method: platform,
-    });
-  },
-
   async trackReferral(code: string): Promise<void> {
     await analytics().logEvent('referral_used', {referral_code: code});
   },
@@ -105,5 +92,16 @@ export const AnalyticsService = {
 
   async trackFTUEStep(step: string): Promise<void> {
     await analytics().logEvent('ftue_step', {step});
+  },
+
+  async trackError(errorMessage: string, details: Record<string, unknown> = {}): Promise<void> {
+    await analytics().logEvent('js_error', {
+      error_message: errorMessage,
+      ...details,
+    });
+  },
+
+  async trackEvent(name: string, params: Record<string, unknown> = {}): Promise<void> {
+    await analytics().logEvent(name, params);
   },
 };

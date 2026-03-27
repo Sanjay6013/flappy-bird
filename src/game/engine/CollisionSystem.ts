@@ -2,7 +2,6 @@
  * Sky Pulse — Collision System
  */
 
-import Matter from 'matter-js';
 import type {PlayerEntity} from '../entities/PlayerEntity';
 import type {CoinEntity} from '../entities/CoinEntity';
 
@@ -12,7 +11,7 @@ export interface CollisionResult {
 }
 
 export function processCollisions(
-  pairs: Matter.ICollisionPair[],
+  pairs: any[],
   player: PlayerEntity,
   coins: CoinEntity[],
   onDeath: () => void,
@@ -24,8 +23,7 @@ export function processCollisions(
     const {bodyA, bodyB} = pair;
 
     const playerBody = player.body;
-    const involvesPlayer =
-      bodyA === playerBody || bodyB === playerBody;
+    const involvesPlayer = bodyA === playerBody || bodyB === playerBody;
 
     if (!involvesPlayer || !player.alive) continue;
 
@@ -54,5 +52,5 @@ export function isOutOfBounds(
   screenWidth: number,
 ): boolean {
   const {x, y} = playerEntity.body.position;
-  return y < -50 || y > screenHeight + 50 || x < -100 || x > screenWidth + 100;
+  return y < -50 || y > screenHeight + 10 || x < -100 || x > screenWidth + 100;
 }

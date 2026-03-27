@@ -4,7 +4,7 @@
  * Shows score, pause button, and coin count during gameplay.
  */
 
-import React from 'react';
+import React, {memo} from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {ScoreCounter} from '@/components/ui/ScoreCounter';
 
@@ -14,7 +14,7 @@ interface HUDProps {
   onPause: () => void;
 }
 
-export const HUD: React.FC<HUDProps> = ({score, coinsThisRun, onPause}) => {
+export const HUD = memo<HUDProps>(({score, coinsThisRun, onPause}) => {
   return (
     <View style={styles.container} pointerEvents="box-none">
       {/* Score — centered top */}
@@ -33,7 +33,7 @@ export const HUD: React.FC<HUDProps> = ({score, coinsThisRun, onPause}) => {
       </TouchableOpacity>
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

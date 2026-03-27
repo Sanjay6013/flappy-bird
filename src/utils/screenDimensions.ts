@@ -6,8 +6,7 @@ import {Dimensions, Platform, StatusBar} from 'react-native';
 
 const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
-const STATUS_BAR_HEIGHT =
-  Platform.OS === 'android' ? (StatusBar.currentHeight ?? 0) : 0;
+const STATUS_BAR_HEIGHT = Platform.OS === 'android' ? StatusBar.currentHeight ?? 0 : 0;
 
 export const SCREEN = {
   WIDTH: SCREEN_WIDTH,

@@ -16,6 +16,12 @@ export interface Achievement {
   rewardSkinId?: string;
 }
 
+// Simplified achievement for storage (unlocked achievements only)
+export interface UnlockedAchievement {
+  id: string;
+  unlockedAt: number;
+}
+
 export interface SeasonPassProgress {
   seasonId: string;
   isPremium: boolean;
@@ -36,19 +42,20 @@ export interface DailyChallenge {
 
 export interface ProgressStore {
   achievements: Achievement[];
+  /** Achievement IDs unlocked in the most recent game — shown on GameOverScreen */
+  newlyUnlockedIds: string[];
   seasonPass: SeasonPassProgress | null;
   dailyChallenge: DailyChallenge | null;
   ghostRunData: GhostRunData | null;
-  deathClipBuffer: DeathFrame[]; // last 300 frames (5s @ 60fps)
 
   // Actions
   unlockAchievement: (id: string) => void;
+  setAchievements: (achievements: Achievement[]) => void;
+  setNewlyUnlocked: (ids: string[]) => void;
   updateSeasonPass: (data: SeasonPassProgress) => void;
   setDailyChallenge: (challenge: DailyChallenge) => void;
   updateDailyChallengeProgress: (amount: number) => void;
   saveGhostRun: (data: GhostRunData) => void;
-  pushDeathFrame: (frame: DeathFrame) => void;
-  clearDeathClip: () => void;
 }
 
 export interface GhostRunData {
@@ -57,29 +64,22 @@ export interface GhostRunData {
   capturedAt: number;
 }
 
-export interface DeathFrame {
-  birdX: number;
-  birdY: number;
-  birdAngle: number;
-  obstaclePositions: Array<{id: string; x: number; y: number}>;
-  timestamp: number;
-}
-
-export const useProgressStore = create<ProgressStore>((set, get) => ({
+export const useProgressStore = create<ProgressStore>((set) => ({
   achievements: [],
+  newlyUnlockedIds: [],
   seasonPass: null,
   dailyChallenge: null,
   ghostRunData: null,
-  deathClipBuffer: [],
 
   unlockAchievement: id =>
     set(state => ({
       achievements: state.achievements.map(a =>
-        a.id === id && !a.unlocked
-          ? {...a, unlocked: true, unlockedAt: Date.now()}
-          : a,
+        a.id === id && !a.unlocked ? {...a, unlocked: true, unlockedAt: Date.now()} : a,
       ),
     })),
+
+  setAchievements: achievements => set({achievements}),
+  setNewlyUnlocked: ids => set({newlyUnlockedIds: ids}),
 
   updateSeasonPass: data => set({seasonPass: data}),
 
@@ -88,10 +88,7 @@ export const useProgressStore = create<ProgressStore>((set, get) => ({
   updateDailyChallengeProgress: amount =>
     set(state => {
       if (!state.dailyChallenge) return state;
-      const current = Math.min(
-        state.dailyChallenge.current + amount,
-        state.dailyChallenge.target,
-      );
+      const current = Math.min(state.dailyChallenge.current + amount, state.dailyChallenge.target);
       const completed = current >= state.dailyChallenge.target;
       return {
         dailyChallenge: {...state.dailyChallenge, current, completed},
@@ -99,13 +96,4 @@ export const useProgressStore = create<ProgressStore>((set, get) => ({
     }),
 
   saveGhostRun: data => set({ghostRunData: data}),
-
-  pushDeathFrame: frame =>
-    set(state => {
-      const buffer = [...state.deathClipBuffer, frame];
-      // Keep max 300 frames (5s @ 60fps)
-      return {deathClipBuffer: buffer.slice(-300)};
-    }),
-
-  clearDeathClip: () => set({deathClipBuffer: []}),
 }));

@@ -6,10 +6,13 @@ import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 
 export type RootStackParamList = {
   Splash: undefined;
+  SignIn: undefined;
   MainMenu: undefined;
   Game: {
-    mode?: 'normal' | 'zen' | 'daily_challenge';
+    mode?: 'normal' | 'zen' | 'daily_challenge' | 'trial';
     challengeDate?: string; // YYYY-MM-DD for daily challenge
+    trialSkinId?: string; // Skin to preview in trial mode
+    trialObstacleLimit?: number; // Max obstacles before trial ends (default 10)
   };
   GameOver: {
     score: number;
@@ -17,7 +20,6 @@ export type RootStackParamList = {
     coinsEarned: number;
     gemsEarned: number;
     isNewBest: boolean;
-    deathClipAvailable: boolean;
   };
   Leaderboard: {
     defaultTab?: 'friends' | 'global';
@@ -34,6 +36,7 @@ export type RootStackParamList = {
 };
 
 export type SplashScreenProps = NativeStackScreenProps<RootStackParamList, 'Splash'>;
+export type SignInScreenProps = NativeStackScreenProps<RootStackParamList, 'SignIn'>;
 export type MainMenuScreenProps = NativeStackScreenProps<RootStackParamList, 'MainMenu'>;
 export type GameScreenProps = NativeStackScreenProps<RootStackParamList, 'Game'>;
 export type GameOverScreenProps = NativeStackScreenProps<RootStackParamList, 'GameOver'>;
@@ -41,5 +44,8 @@ export type LeaderboardScreenProps = NativeStackScreenProps<RootStackParamList, 
 export type ShopScreenProps = NativeStackScreenProps<RootStackParamList, 'Shop'>;
 export type AchievementsScreenProps = NativeStackScreenProps<RootStackParamList, 'Achievements'>;
 export type SettingsScreenProps = NativeStackScreenProps<RootStackParamList, 'Settings'>;
-export type DailyChallengeScreenProps = NativeStackScreenProps<RootStackParamList, 'DailyChallenge'>;
+export type DailyChallengeScreenProps = NativeStackScreenProps<
+  RootStackParamList,
+  'DailyChallenge'
+>;
 export type PlayerProfileScreenProps = NativeStackScreenProps<RootStackParamList, 'PlayerProfile'>;

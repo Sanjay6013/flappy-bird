@@ -30,8 +30,7 @@ export function incrementScore(state: ScoreState): ScoreState {
   const isNewSessionBest = next > state.sessionBest;
 
   // Check milestone
-  const milestone =
-    GAME_CONFIG.SCORE_MILESTONES.find(m => m === next) ?? null;
+  const milestone = GAME_CONFIG.SCORE_MILESTONES.find(m => m === next) ?? null;
 
   // Earn passive gems at milestones
   const gemsEarned = milestone
@@ -53,5 +52,7 @@ export function addCoins(state: ScoreState, amount: number): ScoreState {
 }
 
 export function isMilestone(score: number): boolean {
-  return GAME_CONFIG.SCORE_MILESTONES.includes(score as (typeof GAME_CONFIG.SCORE_MILESTONES)[number]);
+  return GAME_CONFIG.SCORE_MILESTONES.includes(
+    score as (typeof GAME_CONFIG.SCORE_MILESTONES)[number],
+  );
 }

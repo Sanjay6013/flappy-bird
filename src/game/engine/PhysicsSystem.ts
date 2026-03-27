@@ -6,6 +6,7 @@
 
 import Matter from 'matter-js';
 import {PHYSICS_CONFIG} from '../constants/PhysicsConfig';
+import {GAME_CONFIG} from '../constants/GameConfig';
 import {getRemoteNumber} from '@/config/remoteConfig';
 import type {PlayerEntity} from '../entities/PlayerEntity';
 import {applyFlapImpulse, capFallSpeed} from '../entities/PlayerEntity';
@@ -27,13 +28,10 @@ export function createPhysicsWorld(): PhysicsWorld {
   return {engine, world, runner};
 }
 
-export function applyCustomGravity(
-  playerEntity: PlayerEntity,
-  gravityOverride?: number,
-): void {
+export function applyCustomGravity(playerEntity: PlayerEntity, gravityOverride?: number): void {
   if (!playerEntity.alive) return;
 
-  const gravity = gravityOverride ?? getRemoteNumber('gravity', 0.65);
+  const gravity = gravityOverride ?? getRemoteNumber('gravity', GAME_CONFIG.GRAVITY);
   const body = playerEntity.body;
   Matter.Body.applyForce(body, body.position, {x: 0, y: gravity * body.mass * 0.001});
 }
@@ -54,16 +52,16 @@ export function removeBodiesFromWorld(world: PhysicsWorld, bodies: Matter.Body[]
 
 export function registerCollisionHandler(
   world: PhysicsWorld,
-  onCollision: (pairs: Matter.ICollisionPair[]) => void,
+  onCollision: (pairs: any[]) => void,
 ): void {
   Matter.Events.on(world.engine, 'collisionStart', event => {
     onCollision(event.pairs);
   });
 }
 
-export function handleFlap(playerEntity: PlayerEntity): void {
+export function handleFlap(playerEntity: PlayerEntity, flapOverride?: number): void {
   if (!playerEntity.alive) return;
-  applyFlapImpulse(playerEntity);
+  applyFlapImpulse(playerEntity, flapOverride);
 }
 
 export function tickPhysicsFrame(
@@ -71,15 +69,16 @@ export function tickPhysicsFrame(
   world: PhysicsWorld,
   delta: number,
   gravityOverride?: number,
+  maxFallSpeedOverride?: number,
 ): void {
   if (!playerEntity.alive) return;
 
   applyCustomGravity(playerEntity, gravityOverride);
-  capFallSpeed(playerEntity);
+  capFallSpeed(playerEntity, maxFallSpeedOverride);
   stepPhysics(world, delta);
 
-  // Tilt bird body to match velocity
+  // Tilt bird body to match velocity (scale factor 0.06 for visual responsiveness)
   const vel = playerEntity.body.velocity;
-  const angle = Math.max(-0.4, Math.min(0.6, vel.y * 0.04));
+  const angle = Math.max(-0.4, Math.min(0.6, vel.y * 0.06));
   Matter.Body.setAngle(playerEntity.body, angle);
 }

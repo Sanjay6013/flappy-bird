@@ -1,0 +1,149 @@
+{
+  "common": {
+    "back": "वापस",
+    "ok": "ठीक है",
+    "cancel": "रद्द करें",
+    "retry": "पुनः प्रयास",
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "coins": "सिक्के",
+    "gems": "रत्न",
+    "settings": "सेटिंग्स",
+    "close": "बंद करें"
+  },
+  "splash": {
+    "loading": "लोड हो रहा है..."
+  },
+  "mainMenu": {
+    "play": "खेलें",
+    "dailyChallenge": "दैनिक चुनौती",
+    "leaderboard": "लीडरबोर्ड",
+    "shop": "दुकान",
+    "achievements": "उपलब्धियां",
+    "settings": "सेटिंग्स",
+    "profile": "प्रोफ़ाइल",
+    "zenMode": "ज़ेन मोड"
+  },
+  "game": {
+    "tapToStart": "शुरू करने के लिए टैप करें",
+    "getReady": "तैयार हो जाइए!",
+    "score": "स्कोर",
+    "paused": "रुका हुआ",
+    "resume": "जारी रखें",
+    "quit": "छोड़ें",
+    "newHighScore": "नया उच्च स्कोर!",
+    "ftue_tap": "फ्लैप करने के लिए कहीं भी टैप करें",
+    "ftue_avoid": "बाधाओं से बचें",
+    "ftue_coins": "पुरस्कार के लिए सिक्के इकट्ठा करें"
+  },
+  "gameOver": {
+    "title": "गेम ओवर",
+    "score": "स्कोर",
+    "bestScore": "सर्वश्रेष्ठ",
+    "continue": "जारी रखें",
+    "watchAd": "जारी रखने के लिए विज्ञापन देखें",
+    "restart": "फिर से खेलें",
+    "home": "होम",
+    "share": "शेयर करें"
+  },
+  "leaderboard": {
+    "title": "लीडरबोर्ड",
+    "friends": "दोस्त",
+    "global": "वैश्विक",
+    "rank": "रैंक",
+    "player": "खिलाड़ी",
+    "score": "स्कोर",
+    "empty": "अभी तक कोई स्कोर नहीं। पहले बनें!",
+    "addFriend": "दोस्त जोड़ें"
+  },
+  "shop": {
+    "title": "दुकान",
+    "skins": "बर्ड स्किन्स",
+    "iap": "विज्ञापन हटाएं और अधिक",
+    "equipped": "लगाया हुआ",
+    "equip": "लगाएं",
+    "buy": "खरीदें",
+    "notEnoughCoins": "पर्याप्त सिक्के नहीं",
+    "notEnoughGems": "पर्याप्त रत्न नहीं",
+    "removeAds": "विज्ञापन हटाएं",
+    "removeAdsDesc": "कोई और रुकावट नहीं, कभी नहीं",
+    "zenMode": "ज़ेन मोड",
+    "zenModeDesc": "बिना बाधाओं के उड़ें। शुद्ध शांति।",
+    "seasonPass": "सीज़न पास",
+    "seasonPassDesc": "8 सप्ताह के विशेष पुरस्कार",
+    "starterPack": "स्टार्टर पैक",
+    "starterPackDesc": "50 रत्न + Pioneer स्किन",
+    "gemPack1": "50 रत्न",
+    "gemPack2": "250 रत्न",
+    "gemPack3": "1000 रत्न",
+    "weeklyFreeSkin": "साप्ताहिक मुफ्त स्किन",
+    "claimFree": "मुफ्त में लें"
+  },
+  "achievements": {
+    "title": "उपलब्धियां",
+    "unlocked": "अनलॉक",
+    "locked": "लॉक",
+    "reward": "पुरस्कार"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "sound": "ध्वनि",
+    "music": "संगीत",
+    "haptics": "कंपन",
+    "notifications": "सूचनाएं",
+    "language": "भाषा",
+    "colorBlind": "रंग अंधापन मोड",
+    "deleteData": "मेरा डेटा हटाएं",
+    "deleteDataConfirm": "यह आपका सारा डेटा स्थायी रूप से हटा देगा। क्या आप सुनिश्चित हैं?",
+    "signOut": "साइन आउट",
+    "version": "संस्करण",
+    "privacy": "गोपनीयता नीति",
+    "terms": "सेवा की शर्तें"
+  },
+  "dailyChallenge": {
+    "title": "दैनिक चुनौती",
+    "todaysMission": "आज का मिशन",
+    "reward": "पुरस्कार",
+    "complete": "चुनौती पूरी!",
+    "play": "अभी खेलें",
+    "noChallenge": "आज कोई चुनौती नहीं। बाद में देखें!",
+    "resetsAt": "चुनौती मध्यरात्रि UTC पर रीसेट होती है"
+  },
+  "profile": {
+    "title": "प्रोफ़ाइल",
+    "bestScore": "सर्वश्रेष्ठ स्कोर",
+    "gamesPlayed": "खेले गए गेम",
+    "totalCoins": "कुल सिक्के",
+    "skinsOwned": "स्किन्स",
+    "inviteFriends": "दोस्तों को आमंत्रित करें",
+    "referralDesc": "अपना कोड शेयर करें। जब वे अपना पहला गेम खेलें तो आप दोनों को 200 सिक्के मिलें!",
+    "copyCode": "कॉपी",
+    "shareInvite": "आमंत्रण लिंक शेयर करें",
+    "signInToGetCode": "अपना रेफ़रल कोड पाने के लिए साइन इन करें",
+    "guest": "अतिथि",
+    "signInPrompt": "प्रगति सहेजने के लिए Google से साइन इन करें"
+  },
+  "seasonPass": {
+    "title": "सीज़न पास",
+    "free": "मुफ़्त",
+    "premium": "प्रीमियम",
+    "currentTier": "वर्तमान स्तर",
+    "upgrade": "प्रीमियम में अपग्रेड करें",
+    "daysLeft": "{{days}} दिन शेष",
+    "completed": "सीज़न पूरा!"
+  },
+  "privacy": {
+    "attTitle": "Sky Pulse को मुफ्त रखने में मदद करें",
+    "attMessage": "प्रासंगिक विज्ञापन देखने और विकास का समर्थन करने के लिए ट्रैकिंग की अनुमति दें।",
+    "attAllow": "अनुमति दें",
+    "attDeny": "अभी नहीं",
+    "ageGateTitle": "अपना जन्म वर्ष दर्ज करें",
+    "ageGateHint": "हमें आपको उचित सामग्री दिखाने के लिए इसकी आवश्यकता है"
+  },
+  "notifications": {
+    "promptTitle": "अपडेट रहें",
+    "promptMessage": "दैनिक चुनौतियों और विशेष कार्यक्रमों की सूचना प्राप्त करें!",
+    "allow": "सूचनाएं सक्षम करें",
+    "notNow": "अभी नहीं"
+  }
+}

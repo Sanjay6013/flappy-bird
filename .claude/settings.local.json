@@ -67,7 +67,19 @@
       "Bash(\"/c/Users/msanj/AppData/Local/Android/Sdk/platform-tools/adb.exe\" shell am force-stop com.skypulse)",
       "Bash(\"/c/Users/msanj/AppData/Local/Android/Sdk/platform-tools/adb.exe\" shell am start -n com.skypulse/com.skypulse.MainActivity)",
       "Bash(\"/c/Users/msanj/AppData/Local/Android/Sdk/platform-tools/adb.exe\" logcat -d)",
-      "Bash(npx patch-package:*)"
+      "Bash(npx patch-package:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(\"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\\\\bin\\\\keytool.exe\" -keystore \"C:\\\\Users\\\\msanj\\\\.android\\\\debug.keystore\" -list -v -storepass android)",
+      "Bash(npx tsc:*)",
+      "Bash(npx eslint:*)",
+      "Bash(./gradlew assembleDebug:*)",
+      "Bash(./gradlew signingReport:*)",
+      "WebFetch(domain:uxdesign.cc)",
+      "WebFetch(domain:dreamfarmstudios.com)",
+      "WebFetch(domain:pixune.com)",
+      "WebFetch(domain:design.tutsplus.com)",
+      "WebFetch(domain:www.linkedin.com)",
+      "WebFetch(domain:www.creativebloq.com)"
     ]
   }
 }

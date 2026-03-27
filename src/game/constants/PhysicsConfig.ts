@@ -15,7 +15,7 @@ export const PHYSICS_CONFIG = {
 
   // Bird body
   BIRD: {
-    frictionAir: 0.02,
+    frictionAir: 0.035,
     restitution: 0,
     isSensor: false,
     collisionFilter: {category: 0x0001, mask: 0x0002 | 0x0004},

@@ -2,19 +2,28 @@
  * Sky Pulse — Obstacle Component
  *
  * Renders a pipe pair (top + bottom) with type-specific visuals.
+ * Accepts optional skin theme pipe colors.
  */
 
-import React from 'react';
+import React, {memo} from 'react';
 import {View, StyleSheet, Text} from 'react-native';
 import type {ObstacleRenderData} from '@/game/engine/RenderSystem';
 
 interface ObstacleProps {
   data: ObstacleRenderData;
+  pipeBody?: string;
+  pipeCap?: string;
 }
 
-export const Obstacle: React.FC<ObstacleProps> = ({data}) => {
+const DEFAULT_PIPE_BODY = '#2ECC71';
+const DEFAULT_PIPE_CAP = '#27AE60';
+
+export const Obstacle = memo<ObstacleProps>(({data, pipeBody, pipeCap}) => {
   const isLaser = data.type === 'laser_beam';
-  const isRotating = data.type === 'rotating_blade';
+  const isRotating = data.type === 'rotating_blade'; // eslint-disable-line @typescript-eslint/no-unused-vars
+
+  const bodyColor = isLaser ? '#FF6B6B30' : (pipeBody ?? DEFAULT_PIPE_BODY);
+  const capColor = isLaser ? '#FF6B6B' : (pipeCap ?? DEFAULT_PIPE_CAP);
 
   return (
     <>
@@ -28,11 +37,11 @@ export const Obstacle: React.FC<ObstacleProps> = ({data}) => {
             top: 0,
             width: data.topWidth,
             height: data.topY + data.topHeight / 2,
-            backgroundColor: isLaser ? '#FF6B6B30' : '#2ECC71',
+            backgroundColor: bodyColor,
           },
         ]}>
         {/* Pipe cap */}
-        <View style={[styles.cap, {backgroundColor: isLaser ? '#FF6B6B' : '#27AE60'}]} />
+        <View style={[styles.cap, {backgroundColor: capColor}]} />
       </View>
 
       {/* Bottom pipe */}
@@ -45,10 +54,10 @@ export const Obstacle: React.FC<ObstacleProps> = ({data}) => {
             top: data.bottomY - data.bottomHeight / 2,
             width: data.bottomWidth,
             height: data.bottomHeight + 200,
-            backgroundColor: isLaser ? '#FF6B6B30' : '#2ECC71',
+            backgroundColor: bodyColor,
           },
         ]}>
-        <View style={[styles.capBottom, {backgroundColor: isLaser ? '#FF6B6B' : '#27AE60'}]} />
+        <View style={[styles.capBottom, {backgroundColor: capColor}]} />
       </View>
 
       {/* Laser beam in gap */}
@@ -69,7 +78,7 @@ export const Obstacle: React.FC<ObstacleProps> = ({data}) => {
       )}
     </>
   );
-};
+});
 
 const styles = StyleSheet.create({
   pipe: {

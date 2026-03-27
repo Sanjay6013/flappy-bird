@@ -29,10 +29,7 @@ export function bounceIn(scale: SharedValue<number>): void {
 
 export function pulse(scale: SharedValue<number>): void {
   scale.value = withRepeat(
-    withSequence(
-      withTiming(1.05, {duration: 500}),
-      withTiming(1.0, {duration: 500}),
-    ),
+    withSequence(withTiming(1.05, {duration: 500}), withTiming(1.0, {duration: 500})),
     -1, // infinite
     false,
   );

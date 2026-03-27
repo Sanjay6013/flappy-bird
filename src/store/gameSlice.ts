@@ -5,17 +5,19 @@
 import {create} from 'zustand';
 
 export type GamePhase =
-  | 'idle'      // Not yet started — on splash/menu
+  | 'idle' // Not yet started — on splash/menu
   | 'countdown' // 3-2-1 countdown before first flap
-  | 'playing'   // Active gameplay
-  | 'paused'    // Game paused
-  | 'dying'     // Death animation playing
-  | 'dead';     // Game over screen visible
+  | 'playing' // Active gameplay
+  | 'paused' // Game paused
+  | 'dying' // Death animation playing
+  | 'dead'; // Game over screen visible
 
 export interface GameStore {
   phase: GamePhase;
   score: number;
   bestScore: number;
+  /** Best score captured at the start of each run — used to detect new personal bests */
+  prevRunBestScore: number;
   coinsThisRun: number;
   gemsThisRun: number;
   totalGamesPlayed: number;
@@ -36,10 +38,11 @@ export interface GameStore {
   setBestScore: (score: number) => void;
 }
 
-export const useGameStore = create<GameStore>((set, get) => ({
+export const useGameStore = create<GameStore>((set, _get) => ({
   phase: 'idle',
   score: 0,
   bestScore: 0,
+  prevRunBestScore: 0,
   coinsThisRun: 0,
   gemsThisRun: 0,
   totalGamesPlayed: 0,
@@ -51,10 +54,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   incrementScore: () =>
     set(state => {
-      const next = state.score + 1;
+      const newScore = state.score + 1;
       return {
-        score: next,
-        bestScore: next > state.bestScore ? next : state.bestScore,
+        score: newScore,
+        bestScore: newScore > state.bestScore ? newScore : state.bestScore,
       };
     }),
 
@@ -77,7 +80,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }),
 
   resetRun: () =>
-    set({
+    set(state => ({
+      prevRunBestScore: state.bestScore, // capture current best before new run
       phase: 'idle',
       score: 0,
       coinsThisRun: 0,
@@ -85,7 +89,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       usedContinue: false,
       continuesLeft: 1,
       showContinueOffer: false,
-    }),
+    })),
 
   setBestScore: bestScore => set({bestScore}),
 }));

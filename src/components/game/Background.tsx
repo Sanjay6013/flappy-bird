@@ -3,20 +3,23 @@
  *
  * Multi-layer scrolling background with time-of-day theming.
  * Layers scroll at different speeds for depth effect.
+ * Accepts optional skin theme override for per-skin backgrounds.
  */
 
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, memo} from 'react';
 import {View, StyleSheet, Animated, Dimensions} from 'react-native';
 import type {TimeOfDay} from '@/game/engine/GameLoop';
+import type {SkinTheme} from '@/theme/skinThemes';
 
 const {width: SCREEN_WIDTH} = Dimensions.get('window');
 
 interface BackgroundProps {
   timeOfDay: TimeOfDay;
   scrolling: boolean;
+  skinTheme?: SkinTheme;
 }
 
-const TIME_OF_DAY_COLORS: Record<TimeOfDay, {sky: string; horizon: string; ground: string}> = {
+const DEFAULT_COLORS: Record<TimeOfDay, {sky: string; horizon: string; ground: string}> = {
   dawn: {sky: '#FF8C42', horizon: '#FFD166', ground: '#4E7C59'},
   day: {sky: '#87CEEB', horizon: '#B8E0FF', ground: '#4E7C59'},
   dusk: {sky: '#6B2D8B', horizon: '#FF6B6B', ground: '#2C4A1E'},
@@ -24,11 +27,13 @@ const TIME_OF_DAY_COLORS: Record<TimeOfDay, {sky: string; horizon: string; groun
   stormy: {sky: '#2C3E50', horizon: '#4A5568', ground: '#2C4A1E'},
 };
 
-export const Background: React.FC<BackgroundProps> = ({timeOfDay, scrolling}) => {
+export const Background = memo<BackgroundProps>(({timeOfDay, scrolling, skinTheme}) => {
   const cloudPos1 = useRef(new Animated.Value(0)).current;
   const cloudPos2 = useRef(new Animated.Value(SCREEN_WIDTH * 0.5)).current;
 
-  const colors = TIME_OF_DAY_COLORS[timeOfDay];
+  const bgColors = skinTheme?.backgrounds[timeOfDay] ?? DEFAULT_COLORS[timeOfDay];
+  const cloudColor = skinTheme?.cloud.color ?? '#FFFFFF';
+  const cloudOpacity = skinTheme?.cloud.opacity ?? 0.7;
 
   useEffect(() => {
     if (!scrolling) return;
@@ -57,27 +62,25 @@ export const Background: React.FC<BackgroundProps> = ({timeOfDay, scrolling}) =>
   }, [scrolling]);
 
   return (
-    <View style={[styles.container, {backgroundColor: colors.sky}]}>
+    <View style={[styles.container, {backgroundColor: bgColors.sky}]}>
       {/* Sky gradient bands */}
-      <View style={[styles.horizon, {backgroundColor: colors.horizon}]} />
+      <View style={[styles.horizon, {backgroundColor: bgColors.horizon}]} />
 
       {/* Clouds (parallax layers) */}
-      <Animated.View
-        style={[styles.cloud, {transform: [{translateX: cloudPos1}], top: '15%'}]}>
-        <View style={styles.cloudShape} />
+      <Animated.View style={[styles.cloud, {transform: [{translateX: cloudPos1}], top: '15%'}]}>
+        <View style={[styles.cloudShape, {backgroundColor: cloudColor, opacity: cloudOpacity}]} />
       </Animated.View>
-      <Animated.View
-        style={[styles.cloud, {transform: [{translateX: cloudPos2}], top: '30%'}]}>
-        <View style={[styles.cloudShape, {width: 100, height: 30, opacity: 0.5}]} />
+      <Animated.View style={[styles.cloud, {transform: [{translateX: cloudPos2}], top: '30%'}]}>
+        <View style={[styles.cloudShape, {width: 100, height: 30, backgroundColor: cloudColor, opacity: cloudOpacity * 0.7}]} />
       </Animated.View>
 
       {/* Ground */}
-      <View style={[styles.ground, {backgroundColor: colors.ground}]}>
+      <View style={[styles.ground, {backgroundColor: bgColors.ground}]}>
         <View style={styles.groundStripe} />
       </View>
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -97,9 +100,7 @@ const styles = StyleSheet.create({
   cloudShape: {
     width: 120,
     height: 40,
-    backgroundColor: 'white',
     borderRadius: 20,
-    opacity: 0.7,
   },
   ground: {
     position: 'absolute',

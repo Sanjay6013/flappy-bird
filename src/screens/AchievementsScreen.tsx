@@ -3,31 +3,13 @@
  */
 
 import React, {useEffect} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-} from 'react-native';
+import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import type {AchievementsScreenProps} from '@/navigation/types';
 import {useProgressStore, type Achievement} from '@/store/progressSlice';
+import {ACHIEVEMENT_DEFINITIONS} from '@/services/AchievementService';
 import {AnalyticsService} from '@/services/AnalyticsService';
-
-const ALL_ACHIEVEMENTS: Achievement[] = [
-  {id: 'first_flight', title: 'First Flight', description: 'Complete your first game', iconKey: '🐣', unlocked: false, rewardCoins: 50, rewardGems: 0},
-  {id: 'score_10', title: 'High Flyer', description: 'Score 10 points', iconKey: '🌤', unlocked: false, rewardCoins: 100, rewardGems: 0},
-  {id: 'score_25', title: 'Sky Dancer', description: 'Score 25 points', iconKey: '☁️', unlocked: false, rewardCoins: 200, rewardGems: 1},
-  {id: 'score_50', title: 'Cloud Rider', description: 'Score 50 points', iconKey: '🌊', unlocked: false, rewardCoins: 300, rewardGems: 2},
-  {id: 'score_100', title: 'Stratosphere', description: 'Score 100 points', iconKey: '🌟', unlocked: false, rewardCoins: 500, rewardGems: 5},
-  {id: 'score_200', title: 'Legend', description: 'Score 200 points', iconKey: '👑', unlocked: false, rewardCoins: 1000, rewardGems: 10},
-  {id: 'coins_1000', title: 'Coin Collector', description: 'Collect 1,000 coins', iconKey: '🪙', unlocked: false, rewardCoins: 200, rewardGems: 2},
-  {id: 'games_10', title: 'Committed', description: 'Play 10 games', iconKey: '🎮', unlocked: false, rewardCoins: 100, rewardGems: 0},
-  {id: 'games_100', title: 'Addicted', description: 'Play 100 games', iconKey: '🔥', unlocked: false, rewardCoins: 500, rewardGems: 5},
-  {id: 'daily_challenge_1', title: 'Daily Challenger', description: 'Complete 1 daily challenge', iconKey: '📅', unlocked: false, rewardCoins: 200, rewardGems: 1},
-  {id: 'daily_challenge_7', title: 'Weekly Warrior', description: 'Complete 7 daily challenges', iconKey: '⚔️', unlocked: false, rewardCoins: 700, rewardGems: 7, rewardSkinId: 'skin_warrior'},
-];
+import {colors, shadows} from '@/theme';
 
 const AchievementsScreen: React.FC<AchievementsScreenProps> = ({navigation}) => {
   const {achievements} = useProgressStore();
@@ -36,18 +18,34 @@ const AchievementsScreen: React.FC<AchievementsScreenProps> = ({navigation}) => 
     AnalyticsService.trackScreenView('Achievements');
   }, []);
 
-  const mergedAchievements = ALL_ACHIEVEMENTS.map(a => {
-    const stored = achievements.find(s => s.id === a.id);
-    return stored ?? a;
+  // Merge definitions with unlocked state from store
+  const mergedAchievements: Achievement[] = ACHIEVEMENT_DEFINITIONS.map(def => {
+    const stored = achievements.find(s => s.id === def.id);
+    return stored ?? {
+      id: def.id,
+      title: def.title,
+      description: def.description,
+      iconKey: def.iconKey,
+      rewardCoins: def.rewardCoins,
+      rewardGems: def.rewardGems,
+      rewardSkinId: def.rewardSkinId,
+      unlocked: false,
+    };
   });
 
   const unlockedCount = mergedAchievements.filter(a => a.unlocked).length;
+  const progressPct = Math.round((unlockedCount / mergedAchievements.length) * 100);
 
   const renderAchievement = ({item}: {item: Achievement}) => (
-    <View style={[styles.card, !item.unlocked && styles.cardLocked]}>
-      <Text style={[styles.icon, !item.unlocked && styles.iconLocked]}>{item.iconKey}</Text>
+    <View
+      style={[styles.card, !item.unlocked && styles.cardLocked]}
+      accessible={true}
+      accessibilityLabel={`${item.title}. ${item.description}. ${item.unlocked ? 'Unlocked' : 'Locked'}. Reward: ${item.rewardCoins} coins${item.rewardGems > 0 ? ` and ${item.rewardGems} gems` : ''}`}>
+      <View style={[styles.iconContainer, !item.unlocked && styles.iconContainerLocked]}>
+        <Text style={styles.icon}>{item.unlocked ? item.iconKey : '🔒'}</Text>
+      </View>
       <View style={styles.info}>
-        <Text style={[styles.title, !item.unlocked && styles.titleLocked]}>{item.title}</Text>
+        <Text style={[styles.cardTitle, !item.unlocked && styles.titleLocked]}>{item.title}</Text>
         <Text style={styles.desc}>{item.description}</Text>
         <Text style={styles.reward}>
           +{item.rewardCoins} 🪙{item.rewardGems > 0 ? ` +${item.rewardGems} 💎` : ''}
@@ -63,13 +61,29 @@ const AchievementsScreen: React.FC<AchievementsScreenProps> = ({navigation}) => 
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} accessible={true} accessibilityLabel="Achievements screen">
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={styles.backButton}
+          accessibilityLabel="Go back"
+          accessibilityRole="button">
           <Text style={styles.backText}>←</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Achievements</Text>
-        <Text style={styles.progress}>{unlockedCount}/{mergedAchievements.length}</Text>
+        <Text style={styles.headerTitle} accessibilityRole="header">Achievements</Text>
+        <Text
+          style={styles.progress}
+          accessibilityLabel={`${unlockedCount} of ${mergedAchievements.length} achievements unlocked`}>
+          {unlockedCount}/{mergedAchievements.length}
+        </Text>
+      </View>
+
+      {/* Progress bar */}
+      <View style={styles.progressBarContainer}>
+        <View style={styles.progressTrack}>
+          <View style={[styles.progressFill, {width: `${progressPct}%`}]} />
+        </View>
+        <Text style={styles.progressPct}>{progressPct}%</Text>
       </View>
 
       <FlatList
@@ -83,7 +97,7 @@ const AchievementsScreen: React.FC<AchievementsScreenProps> = ({navigation}) => 
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#1a1a2e'},
+  container: {flex: 1, backgroundColor: colors.background},
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -91,37 +105,75 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   backButton: {padding: 8},
-  backText: {color: '#FFD700', fontSize: 24},
-  headerTitle: {color: 'white', fontSize: 20, fontWeight: '800'},
-  progress: {color: '#A8DADC', fontSize: 14, fontWeight: '600'},
-  list: {padding: 16},
+  backText: {color: colors.gold, fontSize: 24},
+  headerTitle: {color: colors.textPrimary, fontSize: 20, fontWeight: '800'},
+  progress: {color: colors.textSecondary, fontSize: 14, fontWeight: '600'},
+  progressBarContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 16,
+    marginBottom: 12,
+    gap: 10,
+  },
+  progressTrack: {
+    flex: 1,
+    height: 8,
+    backgroundColor: colors.surfaceLight,
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    backgroundColor: colors.gold,
+    borderRadius: 4,
+  },
+  progressPct: {
+    color: colors.textTertiary,
+    fontSize: 12,
+    fontWeight: '700',
+    minWidth: 32,
+    textAlign: 'right',
+  },
+  list: {padding: 16, paddingBottom: 24},
   card: {
     flexDirection: 'row',
-    backgroundColor: '#16213E',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 16,
     marginBottom: 10,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: colors.borderGold,
+    ...shadows.card,
   },
-  cardLocked: {borderColor: '#0F3460', opacity: 0.6},
-  icon: {fontSize: 36, marginRight: 12},
-  iconLocked: {opacity: 0.4},
+  cardLocked: {borderColor: colors.border, opacity: 0.75},
+  iconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: colors.surfaceLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+  },
+  iconContainerLocked: {
+    backgroundColor: colors.surface,
+  },
+  icon: {fontSize: 24},
   info: {flex: 1},
-  title: {color: 'white', fontSize: 16, fontWeight: '700'},
-  titleLocked: {color: '#A8DADC'},
-  desc: {color: '#A8DADC', fontSize: 12, marginVertical: 2},
-  reward: {color: '#FFD700', fontSize: 11, fontWeight: '600'},
+  cardTitle: {color: colors.textPrimary, fontSize: 16, fontWeight: '700'},
+  titleLocked: {color: colors.textSecondary},
+  desc: {color: colors.textSecondary, fontSize: 12, marginVertical: 2},
+  reward: {color: colors.gold, fontSize: 11, fontWeight: '600'},
   checkmark: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#4CAF50',
+    backgroundColor: colors.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  checkmarkText: {color: 'white', fontWeight: '900', fontSize: 16},
+  checkmarkText: {color: colors.goldDark, fontWeight: '900', fontSize: 16},
 });
 
 export default AchievementsScreen;
